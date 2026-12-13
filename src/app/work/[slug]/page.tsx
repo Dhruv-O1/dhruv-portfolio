@@ -93,14 +93,11 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
               </Block>
             ) : null}
             <Block label="What I did">
-              <ol className="grid gap-4">
-                {project.actions.map((a, n) => (
-                  <li key={a} className="grid grid-cols-[2rem_1fr] gap-2">
-                    <span className="font-mono text-sm leading-[1.9] text-accent">{String(n + 1).padStart(2, "0")}</span>
-                    <span>{a}</span>
-                  </li>
+              <ul className="grid list-disc gap-3 pl-5 marker:text-muted-foreground">
+                {project.actions.map((a) => (
+                  <li key={a}>{a}</li>
                 ))}
-              </ol>
+              </ul>
             </Block>
             {project.result ? (
               <Block label="Result">
@@ -112,11 +109,9 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
           <aside className="grid content-start gap-8 text-sm">
             <div>
               <Eyebrow className="mb-3">Stack</Eyebrow>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="grid gap-1">
                 {project.stack.map((s) => (
-                  <li key={s} className="rounded-full border border-border px-3 py-1">
-                    {s}
-                  </li>
+                  <li key={s}>{s}</li>
                 ))}
               </ul>
             </div>

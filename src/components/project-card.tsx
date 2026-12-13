@@ -2,12 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/content/projects";
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group relative grid gap-4 border-b border-border py-8 first:pt-0 sm:grid-cols-[3rem_1fr_auto] sm:gap-6">
-      <span className="font-mono text-sm text-muted-foreground" aria-hidden="true">
-        {String(index + 1).padStart(2, "0")}
-      </span>
+    <article className="group relative grid gap-4 border-b border-border py-8 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-6">
       <div>
         <p className="mb-2 font-mono text-xs tracking-wide text-muted-foreground uppercase">
           {project.where}

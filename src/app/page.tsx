@@ -14,10 +14,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Section id="work" index="01" label="Selected work" title="Work I've shipped">
+      <Section id="work" label="Selected work" title="Work I've shipped">
         <div>
-          {featuredProjects.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} />
+          {featuredProjects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
         <h3 className="mt-16 mb-2 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">More work</h3>
@@ -30,7 +30,7 @@ export default function Home() {
       <ExperienceSection />
       <SkillsSection />
       <AboutSection />
-      <Section id="contact" index="05" label="Contact" title="Let's talk">
+      <Section id="contact" label="Contact" title="Let's talk">
         <p className="mb-10 max-w-2xl text-lg text-muted-foreground">{profile.availabilityLong}</p>
         <ContactBlock />
       </Section>
@@ -42,18 +42,12 @@ function Hero() {
   return (
     <section className="pt-16 pb-12 sm:pt-28 sm:pb-20">
       <Container>
-        <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/5 px-3 py-1 text-sm text-accent">
-            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-            {profile.availability}
-          </span>
-          <Eyebrow>
-            {profile.location} · {profile.locationNote}
-          </Eyebrow>
-        </div>
+        <Eyebrow className="mb-8">
+          {profile.location} · {profile.locationNote} · {profile.availability}
+        </Eyebrow>
 
         <h1 className="max-w-5xl font-heading text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
-          I build React Native apps, down to the <em className="text-accent">native Swift</em> layer.
+          I build React Native apps, down to the native Swift layer.
         </h1>
 
         <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
@@ -76,7 +70,7 @@ function Hero() {
 
 function ExperienceSection() {
   return (
-    <Section id="experience" index="02" label="Experience" title="Where I've worked">
+    <Section id="experience" label="Experience" title="Where I've worked">
       <ol className="grid gap-12">
         {experience.map((r) => (
           <li key={r.company} className="grid gap-3 md:grid-cols-[11rem_1fr] md:gap-8">
@@ -119,7 +113,7 @@ function ExperienceSection() {
 
 function SkillsSection() {
   return (
-    <Section id="skills" index="03" label="Skills" title="What I work with">
+    <Section id="skills" label="Skills" title="What I work with">
       <p className="mb-12 font-heading text-3xl leading-snug sm:text-4xl">
         {coreSkills.map((s, i) => (
           <span key={s}>
@@ -142,7 +136,7 @@ function SkillsSection() {
 
 function AboutSection() {
   return (
-    <Section id="about" index="04" label="About" title={<em>{profile.positioning}</em>}>
+    <Section id="about" label="About" title={profile.positioning}>
       <div className="grid gap-12 lg:grid-cols-[1fr_18rem]">
         <div className="grid max-w-2xl gap-5 text-lg leading-relaxed">
           {profile.longBio.map((para) => (

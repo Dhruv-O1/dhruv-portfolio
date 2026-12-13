@@ -4,7 +4,7 @@ export function Container({ className, ...props }: React.ComponentProps<"div">) 
   return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)} {...props} />;
 }
 
-/** Small mono label used above headings, e.g. "01 — Selected work". */
+/** Small mono label used above headings, e.g. "Selected work". */
 export function Eyebrow({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -16,14 +16,12 @@ export function Eyebrow({ className, ...props }: React.ComponentProps<"p">) {
 
 export function Section({
   id,
-  index,
   label,
   title,
   children,
   className,
 }: {
   id: string;
-  index: string;
   label: string;
   title?: React.ReactNode;
   children: React.ReactNode;
@@ -33,9 +31,7 @@ export function Section({
     <section id={id} aria-labelledby={`${id}-heading`} className={cn("scroll-mt-20 py-16 sm:py-24", className)}>
       <Container>
         <div className="grid gap-8 border-t border-foreground pt-6 md:grid-cols-[12rem_1fr] md:gap-12">
-          <Eyebrow>
-            <span className="text-accent">{index}</span> — {label}
-          </Eyebrow>
+          <Eyebrow>{label}</Eyebrow>
           <div>
             {title ? (
               <h2 id={`${id}-heading`} className="mb-10 font-heading text-3xl leading-tight sm:text-4xl">
