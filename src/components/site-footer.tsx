@@ -1,0 +1,31 @@
+import { Container } from "@/components/container";
+import { contact, links, profile } from "@/content/profile";
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border py-10 text-sm text-muted-foreground">
+      <Container className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {profile.name}. {profile.location}.
+        </p>
+        <ul className="flex flex-wrap gap-5">
+          <li>
+            <a className="hover:text-foreground" href={`mailto:${contact.email}`}>
+              Email
+            </a>
+          </li>
+          <li>
+            <a className="hover:text-foreground" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a className="hover:text-foreground" href={links.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </Container>
+    </footer>
+  );
+}

@@ -1,0 +1,175 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Container, Eyebrow } from "@/components/container";
+import { getProject, projects } from "@/content/projects";
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: { title: project.title, description: project.summary, url: `/work/${project.slug}` },
+  };
+}
+
+// The shell (back link) is shared by every project link; the body reads the
+// slug inside Suspense, as Next.js asks for instant navigations.
+export default function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+  return (
+    <article className="pt-12 pb-24 sm:pt-20">
+      <Container>
+        <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="size-4" /> All work
+        </Link>
+        <Suspense fallback={<ProjectSkeleton />}>
+          <ProjectBody params={params} />
+        </Suspense>
+      </Container>
+    </article>
+  );
+}
+
+function ProjectSkeleton() {
+  return (
+    <div aria-hidden="true" className="mt-10 max-w-4xl animate-pulse">
+      <div className="h-3 w-48 rounded bg-muted" />
+      <div className="mt-6 h-12 w-full rounded bg-muted" />
+      <div className="mt-3 h-12 w-2/3 rounded bg-muted" />
+      <div className="mt-8 h-5 w-full rounded bg-muted" />
+    </div>
+  );
+}
+
+async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  const i = projects.indexOf(project);
+  const prev = projects[i - 1];
+  const next = projects[i + 1];
+
+  return (
+    <>
+        <header className="mt-10 max-w-4xl">
+          <Eyebrow>
+            {project.kind} · {project.where}
+            {project.when ? ` · ${project.when}` : ""}
+            {project.status ? <span className="text-accent"> · {project.status}</span> : null}
+          </Eyebrow>
+          <h1 className="mt-4 font-heading text-4xl leading-[1.05] tracking-tight sm:text-6xl">{project.title}</h1>
+          <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{project.summary}</p>
+        </header>
+
+        {project.metrics?.length ? (
+          <dl className="mt-14 grid gap-6 border-y border-foreground py-8 sm:grid-cols-2 lg:grid-cols-3">
+            {project.metrics.map((m) => (
+              <div key={m.label}>
+                <dt className="sr-only">{m.label}</dt>
+                <dd>
+                  <span className="block font-heading text-4xl text-accent sm:text-5xl">{m.value}</span>
+                  <span className="mt-2 block text-sm text-muted-foreground">{m.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_18rem]">
+          <div className="grid max-w-2xl gap-12 text-lg leading-relaxed">
+            {project.problem ? (
+              <Block label="The problem">
+                <p>{project.problem}</p>
+              </Block>
+            ) : null}
+            <Block label="What I did">
+              <ol className="grid gap-4">
+                {project.actions.map((a, n) => (
+                  <li key={a} className="grid grid-cols-[2rem_1fr] gap-2">
+                    <span className="font-mono text-sm leading-[1.9] text-accent">{String(n + 1).padStart(2, "0")}</span>
+                    <span>{a}</span>
+                  </li>
+                ))}
+              </ol>
+            </Block>
+            {project.result ? (
+              <Block label="Result">
+                <p className="font-heading text-2xl leading-snug">{project.result}</p>
+              </Block>
+            ) : null}
+          </div>
+
+          <aside className="grid content-start gap-8 text-sm">
+            <div>
+              <Eyebrow className="mb-3">Stack</Eyebrow>
+              <ul className="flex flex-wrap gap-2">
+                {project.stack.map((s) => (
+                  <li key={s} className="rounded-full border border-border px-3 py-1">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {project.links?.length ? (
+              <div>
+                <Eyebrow className="mb-3">Links</Eyebrow>
+                <ul className="grid gap-2">
+                  {project.links.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-accent hover:decoration-accent">
+                        {l.label} <ArrowUpRight className="size-3.5" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <div>
+              <Eyebrow className="mb-3">Code</Eyebrow>
+              <p className="text-muted-foreground">{project.codeNote}</p>
+            </div>
+          </aside>
+        </div>
+
+        <nav aria-label="More projects" className="mt-24 grid gap-6 border-t border-foreground pt-8 sm:grid-cols-2">
+          {prev ? (
+            <Link href={`/work/${prev.slug}`} className="group">
+              <Eyebrow className="flex items-center gap-2">
+                <ArrowLeft className="size-3.5" /> Previous
+              </Eyebrow>
+              <p className="mt-2 font-heading text-xl group-hover:text-accent">{prev.title}</p>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link href={`/work/${next.slug}`} className="group sm:text-right">
+              <Eyebrow className="flex items-center gap-2 sm:justify-end">
+                Next <ArrowRight className="size-3.5" />
+              </Eyebrow>
+              <p className="mt-2 font-heading text-xl group-hover:text-accent">{next.title}</p>
+            </Link>
+          ) : null}
+        </nav>
+    </>
+  );
+}
+
+function Block({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <Eyebrow className="mb-4">{label}</Eyebrow>
+      {children}
+    </section>
+  );
+}
