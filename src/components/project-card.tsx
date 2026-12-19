@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "iconoir-react";
 import type { Project } from "@/content/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -8,11 +8,11 @@ export function ProjectCard({ project }: { project: Project }) {
       <div>
         <p className="mb-2 font-mono text-xs tracking-wide text-muted-foreground uppercase">
           {project.where}
-          {project.status ? <span className="ml-2 text-accent">· {project.status}</span> : null}
+          {project.status ? <span className="ml-2 text-link">· {project.status}</span> : null}
         </p>
         <h3 className="font-heading text-2xl leading-snug sm:text-[1.75rem]">
           <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0">
-            <span className="bg-gradient-to-r from-accent to-accent bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_1px] motion-reduce:transition-none">
+            <span className="bg-gradient-to-r from-link to-link bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_1px] motion-reduce:transition-none">
               {project.title}
             </span>
           </Link>
@@ -22,7 +22,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <ArrowUpRight
         aria-hidden="true"
-        className="hidden size-6 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent sm:block motion-reduce:transition-none"
+        className="hidden size-6 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-link sm:block motion-reduce:transition-none"
       />
     </article>
   );
@@ -34,7 +34,7 @@ export function ProjectRow({ project }: { project: Project }) {
     <li className="group relative border-b border-border py-5">
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="font-heading text-xl leading-snug">
-          <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 group-hover:text-accent">
+          <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 group-hover:text-link">
             {project.title}
           </Link>
         </h3>

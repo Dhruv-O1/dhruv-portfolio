@@ -1,4 +1,4 @@
-// Brand icons are not in lucide, so they live here as inline SVG.
+// Brand icons are not in Iconoir, so they live here as inline SVG.
 
 export function WhatsAppIcon(props: React.ComponentProps<"svg">) {
   return (

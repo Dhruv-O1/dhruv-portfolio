@@ -6,7 +6,7 @@ export default function NotFound() {
     <Container className="py-32">
       <Eyebrow>404</Eyebrow>
       <h1 className="mt-4 font-heading text-5xl">This page does not exist.</h1>
-      <Link href="/" className="mt-8 inline-block underline underline-offset-4 hover:text-accent">
+      <Link href="/" className="mt-8 inline-block underline underline-offset-4 hover:text-link">
         Go to the home page
       </Link>
     </Container>

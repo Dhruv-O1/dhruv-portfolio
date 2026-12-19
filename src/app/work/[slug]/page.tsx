@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "iconoir-react";
 import { Container, Eyebrow } from "@/components/container";
 import { getProject, projects } from "@/content/projects";
 
@@ -65,7 +65,7 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
           <Eyebrow>
             {project.kind} · {project.where}
             {project.when ? ` · ${project.when}` : ""}
-            {project.status ? <span className="text-accent"> · {project.status}</span> : null}
+            {project.status ? <span className="text-link"> · {project.status}</span> : null}
           </Eyebrow>
           <h1 className="mt-4 font-heading text-4xl leading-[1.05] tracking-tight sm:text-6xl">{project.title}</h1>
           <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{project.summary}</p>
@@ -77,7 +77,7 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
               <div key={m.label}>
                 <dt className="sr-only">{m.label}</dt>
                 <dd>
-                  <span className="block font-heading text-4xl text-accent sm:text-5xl">{m.value}</span>
+                  <span className="block font-heading text-4xl text-link sm:text-5xl">{m.value}</span>
                   <span className="mt-2 block text-sm text-muted-foreground">{m.label}</span>
                 </dd>
               </div>
@@ -121,7 +121,7 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
                 <ul className="grid gap-2">
                   {project.links.map((l) => (
                     <li key={l.href}>
-                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-accent hover:decoration-accent">
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-link hover:decoration-link">
                         {l.label} <ArrowUpRight className="size-3.5" />
                       </a>
                     </li>
@@ -142,7 +142,7 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
               <Eyebrow className="flex items-center gap-2">
                 <ArrowLeft className="size-3.5" /> Previous
               </Eyebrow>
-              <p className="mt-2 font-heading text-xl group-hover:text-accent">{prev.title}</p>
+              <p className="mt-2 font-heading text-xl group-hover:text-link">{prev.title}</p>
             </Link>
           ) : (
             <span />
@@ -152,7 +152,7 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
               <Eyebrow className="flex items-center gap-2 sm:justify-end">
                 Next <ArrowRight className="size-3.5" />
               </Eyebrow>
-              <p className="mt-2 font-heading text-xl group-hover:text-accent">{next.title}</p>
+              <p className="mt-2 font-heading text-xl group-hover:text-link">{next.title}</p>
             </Link>
           ) : null}
         </nav>

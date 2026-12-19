@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown } from "iconoir-react";
 import { Container, Eyebrow, Section } from "@/components/container";
 import { ContactBlock } from "@/components/contact-block";
 import { ProjectCard, ProjectRow } from "@/components/project-card";
@@ -81,7 +81,7 @@ function ExperienceSection() {
                 <span className="text-muted-foreground">
                   at{" "}
                   {r.url ? (
-                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline decoration-border underline-offset-4 hover:text-accent hover:decoration-accent">
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline decoration-border underline-offset-4 hover:text-link hover:decoration-link">
                       {r.company}
                     </a>
                   ) : (
@@ -92,7 +92,7 @@ function ExperienceSection() {
               <ul className="mt-4 grid gap-2 text-muted-foreground">
                 {r.highlights.map((h) => (
                   <li key={h} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                    <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-link" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -118,7 +118,13 @@ function SkillsSection() {
         {coreSkills.map((s, i) => (
           <span key={s}>
             {s}
-            {i < coreSkills.length - 1 ? <span className="mx-3 text-accent">/</span> : null}
+            {/* Spaces around the slash let the line wrap on small screens. */}
+            {i < coreSkills.length - 1 ? (
+              <>
+                {" "}
+                <span className="mx-1 text-link">/</span>{" "}
+              </>
+            ) : null}
           </span>
         ))}
       </p>

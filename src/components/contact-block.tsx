@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "iconoir-react";
 import { buttonVariants } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons";
 import { contact, links, phoneDigits, whatsappUrl } from "@/content/profile";
@@ -14,13 +14,13 @@ export function ContactBlock() {
     <div className="grid gap-10">
       <dl className="grid gap-6 sm:grid-cols-2">
         <ContactItem label="Email">
-          <a href={`mailto:${contact.email}`} className="break-all underline-offset-4 hover:text-accent hover:underline">
+          <a href={`mailto:${contact.email}`} className="break-all underline-offset-4 hover:text-link hover:underline">
             {contact.email}
           </a>
         </ContactItem>
         {hasPhone ? (
           <ContactItem label="Phone / WhatsApp">
-            <a href={`tel:+${phoneDigits()}`} className="underline-offset-4 hover:text-accent hover:underline">
+            <a href={`tel:+${phoneDigits()}`} className="underline-offset-4 hover:text-link hover:underline">
               {contact.phone}
             </a>
           </ContactItem>
@@ -32,12 +32,12 @@ export function ContactBlock() {
           </ContactItem>
         ) : null}
         <ContactItem label="LinkedIn">
-          <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline">
+          <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-link hover:underline">
             dhruv-vaishnav
           </a>
         </ContactItem>
         <ContactItem label="GitHub">
-          <a href={links.github} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline">
+          <a href={links.github} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-link hover:underline">
             Dhruv-O1
           </a>
         </ContactItem>

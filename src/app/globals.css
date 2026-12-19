@@ -7,10 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-newsreader);
-  --font-serif: var(--font-newsreader);
+  --font-sans: var(--font-mona);
+  --font-mono: var(--font-martian);
+  --font-heading: var(--font-hubot);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -40,83 +39,120 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Redact: links, focus and the native layer use ink-gold; the main button uses highlighter yellow. */
+  --color-link: var(--link);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-control: var(--control);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-error: var(--error);
+  --color-error-surface: var(--error-surface);
+  /* Radius: 6 small (inputs, chips), 12 cards, 20 large panels. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
+  /* Depth: only for things that can be clicked or that float. */
+  --shadow-tile: var(--elevation-tile);
+  --shadow-tile-hover: var(--elevation-tile-hover);
+  --shadow-float: var(--elevation-float);
 }
 
 :root {
-  /* Light editorial palette: warm paper, ink, one vermilion accent. */
-  --background: oklch(0.985 0.006 85);
-  --foreground: oklch(0.2 0.012 60);
-  --card: oklch(0.995 0.003 85);
-  --card-foreground: oklch(0.2 0.012 60);
-  --popover: oklch(0.995 0.003 85);
-  --popover-foreground: oklch(0.2 0.012 60);
-  --primary: oklch(0.2 0.012 60);
-  --primary-foreground: oklch(0.985 0.006 85);
-  --secondary: oklch(0.955 0.01 85);
-  --secondary-foreground: oklch(0.2 0.012 60);
-  --muted: oklch(0.955 0.01 85);
-  --muted-foreground: oklch(0.48 0.015 60);
-  --accent: oklch(0.56 0.19 35);
-  --accent-foreground: oklch(0.985 0.006 85);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.012 80);
-  --input: oklch(0.88 0.012 80);
-  --ring: oklch(0.56 0.19 35);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.375rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Redact palette, light. Every text pair checked for WCAG 2.2 AA. */
+  --background: #fbfdff;
+  --foreground: #1c1e22;
+  --card: #f7f9fc;
+  --card-foreground: #1c1e22;
+  --popover: #fbfdff;
+  --popover-foreground: #1c1e22;
+  --primary: #fde118;
+  --primary-foreground: #1c1e22;
+  --secondary: #eff1f5;
+  --secondary-foreground: #1c1e22;
+  --muted: #eff1f5;
+  --muted-foreground: #61656a;
+  --accent: #eff1f5;
+  --accent-foreground: #1c1e22;
+  --destructive: #be222a;
+  --border: #d6dae0;
+  --input: #888d92;
+  --ring: #886600;
+  --link: #886600;
+  --highlight: #fde118;
+  --highlight-foreground: #1c1e22;
+  --control: #888d92;
+  --success: #21763c;
+  --success-surface: #e0f7e4;
+  --error: #be222a;
+  --error-surface: #ffebe9;
+  --elevation-tile: 0 1px 1px rgb(28 30 34 / 0.05), 0 2px 4px rgb(28 30 34 / 0.05), 0 6px 12px rgb(28 30 34 / 0.05), 0 14px 28px rgb(28 30 34 / 0.05);
+  --elevation-tile-hover: 0 1px 1px rgb(28 30 34 / 0.06), 0 3px 6px rgb(28 30 34 / 0.06), 0 8px 16px rgb(28 30 34 / 0.06), 0 20px 36px rgb(28 30 34 / 0.06);
+  --elevation-float: 0 2px 4px rgb(28 30 34 / 0.08), 0 12px 28px rgb(28 30 34 / 0.16);
+  --chart-1: #fde118;
+  --chart-2: #886600;
+  --chart-3: #61656a;
+  --chart-4: #888d92;
+  --chart-5: #1c1e22;
+  --radius: 12px;
+  --sidebar: #f7f9fc;
+  --sidebar-foreground: #1c1e22;
+  --sidebar-primary: #fde118;
+  --sidebar-primary-foreground: #1c1e22;
+  --sidebar-accent: #eff1f5;
+  --sidebar-accent-foreground: #1c1e22;
+  --sidebar-border: #d6dae0;
+  --sidebar-ring: #886600;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Redact palette, dark. Written now, shipped later. Shadows do not read on dark: use lighter surfaces and a top highlight. */
+  --background: #16191c;
+  --foreground: #edeef0;
+  --card: #1d2023;
+  --card-foreground: #edeef0;
+  --popover: #1d2023;
+  --popover-foreground: #edeef0;
+  --primary: #fde118;
+  --primary-foreground: #1c1e22;
+  --secondary: #25282c;
+  --secondary-foreground: #edeef0;
+  --muted: #25282c;
+  --muted-foreground: #b6b9bd;
+  --accent: #25282c;
+  --accent-foreground: #edeef0;
+  --destructive: #ff958d;
+  --border: #3a3d42;
+  --input: #6b6f75;
+  --ring: #ffd16b;
+  --link: #ffd16b;
+  --highlight: #fde118;
+  --highlight-foreground: #1c1e22;
+  --control: #6b6f75;
+  --success: #83cb93;
+  --success-surface: #172f1d;
+  --error: #ff958d;
+  --error-surface: oklch(28% 0.045 25);
+  --elevation-tile: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --elevation-tile-hover: inset 0 1px 0 rgb(255 255 255 / 0.09);
+  --elevation-float: 0 0 0 1px #3a3d42, 0 12px 28px rgb(0 0 0 / 0.4);
+  --chart-1: #fde118;
+  --chart-2: #ffd16b;
+  --chart-3: #b6b9bd;
+  --chart-4: #6b6f75;
+  --chart-5: #edeef0;
+  --sidebar: #1d2023;
+  --sidebar-foreground: #edeef0;
+  --sidebar-primary: #fde118;
+  --sidebar-primary-foreground: #1c1e22;
+  --sidebar-accent: #25282c;
+  --sidebar-accent-foreground: #edeef0;
+  --sidebar-border: #3a3d42;
+  --sidebar-ring: #ffd16b;
 }
 
 @layer base {
@@ -137,10 +173,25 @@
     -webkit-tap-highlight-color: transparent;
   }
   ::selection {
-    background: oklch(0.56 0.19 35 / 0.2);
+    background: var(--highlight);
+    color: var(--highlight-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   h1, h2, h3 {
     text-wrap: balance;
+  }
+  /* Hubot Sans, wide and heavy: the device-nameplate voice. */
+  .font-heading {
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+  }
+  /* Martian Mono is wide at 100%: run it narrow so code and dates stay compact. */
+  .font-mono, code, pre, kbd {
+    font-stretch: 87.5%;
   }
   p {
     text-wrap: pretty;
