@@ -1,0 +1,177 @@
+/* 4-second project stories. Every scene plays once (4 s) in three beats and holds its last frame.
+   Beat 1: 0–33%, beat 2: 33–66%, beat 3: 66–100%. */
+
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--muted);
+  font-size: 12px;
+  container-type: inline-size;
+}
+.stage * {
+  animation-duration: 4s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ab { position: absolute; }
+/* Held on the first frame until the panel is on screen. */
+.waiting *, .waiting *::after, .waiting .caps span { animation-play-state: paused !important; }
+
+.caps { position: relative; height: 1.6em; font-weight: 600; }
+.caps span { position: absolute; inset: 0; opacity: 0; animation: c1 4s both; }
+.caps span:nth-child(2) { animation-name: c2; }
+.caps span:nth-child(3) { animation-name: c3; }
+@keyframes c1 { 0%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes c2 { 0%, 31% { opacity: 0; } 35%, 63% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes c3 { 0%, 64% { opacity: 0; } 68%, 100% { opacity: 1; } }
+
+/* Beat helpers */
+@keyframes in2 { 0%, 32% { opacity: 0; transform: translateY(6px); } 38%, 100% { opacity: 1; transform: none; } }
+@keyframes in3 { 0%, 64% { opacity: 0; transform: translateY(6px); } 70%, 100% { opacity: 1; transform: none; } }
+@keyframes out1 { 0%, 30% { opacity: 1; } 36%, 100% { opacity: 0; } }
+.in2 { animation-name: in2; }
+.in3 { animation-name: in3; }
+.out1 { animation-name: out1; }
+
+.phone {
+  position: absolute;
+  width: 22%;
+  aspect-ratio: 9 / 17;
+  border: 2px solid var(--control);
+  border-radius: 12px;
+  background: var(--background);
+}
+.bubble {
+  position: absolute;
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: var(--highlight);
+  color: var(--highlight-foreground);
+  font-weight: 700;
+}
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chipNew { background: var(--highlight); border-color: var(--highlight); color: var(--highlight-foreground); }
+.chipOld { color: var(--muted-foreground); text-decoration: line-through; }
+.line { height: 6px; border-radius: 3px; background: var(--border); margin: 6px 0; }
+
+/* ---------- Encrypted chat A: encrypt, send, arrive ---------- */
+.chatA .left { left: 8%; top: 8%; }
+.chatA .right { right: 8%; top: 8%; }
+.chatA .hi1 { left: 12%; top: 30%; animation-name: out1; }
+.chatA .wire { left: 32%; right: 32%; top: 34%; display: flex; gap: 3px; animation-name: wire; }
+.chatA .wire i { width: 9px; height: 9px; border-radius: 2px; background: var(--foreground); }
+@keyframes wire { 0%, 32% { opacity: 0; transform: translateX(-40%); } 38% { opacity: 1; } 60% { opacity: 1; transform: translateX(40%); } 64%, 100% { opacity: 0; transform: translateX(40%); } }
+.chatA .lock { left: calc(50% - 9px); top: 16%; animation-name: blink3; }
+@keyframes blink3 { 0%, 34% { opacity: 0; } 38%, 60% { opacity: 1; } 64%, 100% { opacity: 0; } }
+.chatA .hi2 { right: 12%; top: 30%; animation-name: in3; }
+.chatA .times { left: 0; right: 0; top: 74%; display: flex; justify-content: center; gap: 8px; animation-name: in3; }
+
+/* ---------- Encrypted chat B: before vs after race ---------- */
+.lane { position: absolute; left: 7%; right: 7%; height: 30%; border-bottom: 2px dashed var(--border); }
+.lane > b { position: absolute; left: 0; top: 4px; font-weight: 600; color: var(--muted-foreground); }
+.lane .bubble { left: 0; bottom: 6px; }
+.lane .flag { position: absolute; right: 0; bottom: 4px; font-weight: 700; animation-name: in3; }
+.chatB .l1 { top: 10%; }
+.chatB .l2 { top: 50%; }
+.chatB .l1 .bubble { background: var(--border); color: var(--foreground); animation: slowRun 4s linear both; }
+.chatB .l2 .bubble { animation-name: fastRun; }
+@keyframes slowRun { 0%, 8% { left: 0; } 92%, 100% { left: calc(100% - 8em); } }
+@keyframes fastRun { 0%, 8% { left: 0; } 34%, 100% { left: calc(100% - 8em); } }
+.chatB .l1 .flag { animation-name: lateIn; }
+@keyframes lateIn { 0%, 90% { opacity: 0; } 96%, 100% { opacity: 1; } }
+.chatB .l2 .flag { animation-name: in2; }
+
+/* ---------- Swift A: down to Swift, up on iOS ---------- */
+.swiftA .and { left: 5%; top: 8%; }
+.swiftA .ios { right: 5%; top: 8%; animation-name: litUp; }
+@keyframes litUp { 0%, 62% { background: var(--background); border-color: var(--control); } 68%, 100% { background: var(--highlight); border-color: var(--foreground); } }
+.swiftA .tag { left: 5%; top: 72%; }
+.swiftA .tagIos { right: 5%; top: 72%; animation-name: in3; }
+.swiftA .shaft { left: 33%; width: 34%; top: 8%; height: 58%; display: grid; grid-template-rows: repeat(3, 1fr); gap: 5px; }
+.swiftA .shaft b { display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--border); background: var(--background); font: 600 11px var(--font-martian), monospace; }
+.swiftA .shaft b:last-child { background: #f05138; border-color: #f05138; color: #fff; }
+.swiftA .dot { left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--foreground); border: 2px solid var(--background); animation-name: elev; }
+@keyframes elev { 0%, 30% { top: 12%; opacity: 1; } 60% { top: 54%; opacity: 1; } 64%, 100% { top: 54%; opacity: 0; } }
+.swiftA .pip { right: 7.5%; top: 12%; width: 9%; aspect-ratio: 3 / 4; border-radius: 4px; background: var(--foreground); animation-name: pip; }
+@keyframes pip { 0%, 70% { opacity: 0; transform: translate(-40%, 80%); } 80%, 100% { opacity: 1; transform: none; } }
+
+/* ---------- Swift B: Android only, crossed out ---------- */
+.app { position: absolute; top: 14%; width: 40%; padding: 12px; border-radius: 10px; background: var(--background); display: grid; gap: 8px; justify-items: start; }
+.app b { font: 800 15px/1.1 var(--font-hubot), sans-serif; font-stretch: 112%; }
+.swiftB .a1 { left: 6%; }
+.swiftB .a2 { right: 6%; }
+.strike { position: relative; }
+.strike::after { content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 2px; background: var(--error); transform-origin: left; animation: strike 4s both; }
+@keyframes strike { 0%, 34% { transform: scaleX(0); } 46%, 100% { transform: scaleX(1); } }
+.badge { padding: 3px 9px; border-radius: 6px; background: var(--foreground); color: var(--background); font-weight: 700; animation-name: drop; }
+@keyframes drop { 0%, 64% { opacity: 0; transform: translateY(-24px); } 72%, 100% { opacity: 1; transform: none; } }
+.swiftB .a2 .badge { animation-delay: 0.2s; }
+
+/* ---------- Shree Umiya A: shows up in search, inquiries arrive ---------- */
+.umiyaA .res { left: 8%; width: 56%; height: 11%; border-radius: 4px; background: var(--border); }
+.umiyaA .me { left: 8%; width: 56%; height: 11%; padding: 0 8px; border-radius: 4px; background: var(--highlight); color: var(--highlight-foreground); font-weight: 700; display: flex; align-items: center; animation-name: rise; }
+@keyframes rise { 0%, 32% { top: 86%; opacity: 0; } 40% { opacity: 1; } 60%, 100% { top: 22%; opacity: 1; } }
+.umiyaA .search { left: 8%; top: 6%; width: 56%; height: 11%; border-radius: 99px; border: 1px solid var(--border); background: var(--background); padding: 0 10px; display: flex; align-items: center; color: var(--muted-foreground); }
+.umiyaA .mail { right: 6%; top: 10%; width: 26%; display: flex; flex-wrap: wrap; gap: 4px; }
+.umiyaA .mail i { width: 18px; height: 13px; border: 2px solid var(--foreground); border-radius: 2px; background: var(--background); animation: in3 4s both; }
+.umiyaA .count { right: 6%; top: 56%; width: 26%; text-align: center; animation-name: in3; }
+.umiyaA .count b { display: block; font: 800 26px/1 var(--font-hubot), sans-serif; }
+
+/* ---------- Shree Umiya B: Lighthouse gauges ---------- */
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+.gauge {
+  position: absolute;
+  top: 16%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--success) calc(var(--p) * 1%), var(--border) 0);
+  animation-name: gauge;
+}
+.gauge::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: var(--muted); }
+@keyframes gauge { 0%, 30% { --p: 0; } 62%, 100% { --p: var(--to); } }
+.gauge b { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; font: 800 20px var(--font-hubot), sans-serif; animation-name: in3; }
+.glabel { position: absolute; top: 64%; width: 26%; text-align: center; font-weight: 600; }
+
+/* ---------- OQ/PQ A: checklist → test run → signed report ---------- */
+.oqA .list { left: 6%; top: 8%; width: 52%; padding: 8px; border-radius: 8px; background: var(--background); }
+.oqA .list div { display: flex; align-items: center; gap: 6px; height: 22px; }
+.box { position: relative; width: 13px; height: 13px; border: 2px solid var(--control); border-radius: 3px; flex: none; }
+.box::after { content: ""; position: absolute; inset: -2px; border-radius: 3px; background: var(--success); transform: scale(0); animation: tick 4s both; animation-delay: var(--d); }
+@keyframes tick { 0%, 34% { transform: scale(0); } 38%, 100% { transform: scale(1); } }
+.oqA .who { left: 6%; top: 70%; animation-name: out1; }
+.oqA .pw { left: 6%; top: 70%; animation-name: in2; }
+.oqA .pdf { right: 7%; top: 10%; width: 28%; aspect-ratio: 3 / 4; padding: 8px; border: 2px solid var(--foreground); border-radius: 4px; background: var(--background); animation-name: slideUp; }
+@keyframes slideUp { 0%, 64% { opacity: 0; transform: translateY(30%); } 74%, 100% { opacity: 1; transform: none; } }
+.oqA .pdf small { position: absolute; left: 8px; right: 8px; bottom: 6px; border-top: 1px solid var(--foreground); padding-top: 2px; font: 600 9px var(--font-martian), monospace; }
+
+/* ---------- OQ/PQ B: by hand vs one run ---------- */
+.row { position: absolute; left: 6%; right: 6%; display: flex; align-items: center; gap: 8px; }
+.row > b { width: 30%; font-weight: 600; }
+.row .steps { display: flex; gap: 6px; }
+.oqB .r1 { top: 14%; }
+.oqB .r2 { top: 44%; }
+/* By hand: one tick at a time, each at its own --d; it never gets to the last one in 4 s. */
+.oqB .r1 .box::after { animation: pop 250ms both; animation-delay: var(--d); }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+.oqB .r2 .box::after { animation-name: fastTick; }
+@keyframes fastTick { 0%, 34% { transform: scale(0); } 40%, 100% { transform: scale(1); } }
+.oqB .report { left: 6%; right: 6%; top: 72%; display: flex; justify-content: center; gap: 8px; animation-name: in3; }
+
+/* Reduced motion: jump straight to the last frame. */
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::after, .caps span {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+}
