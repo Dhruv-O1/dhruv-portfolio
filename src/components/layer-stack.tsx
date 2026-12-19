@@ -19,20 +19,26 @@ function SlabArt({ name }: { name: (typeof layers)[number]["name"] }) {
     case "UI":
       return (
         <>
-          {/* The call fills the screen. */}
-          <rect x="7" y="7" width="146" height="222" rx="18" className={styles.video} />
-          <circle cx="80" cy="96" r="22" className={styles.person} />
-          <path d="M38 170 a42 38 0 0 1 84 0 v12 h-84 Z" className={styles.person} />
+          {/* Behind the call: the home screen it goes back to. */}
+          <g className={styles.home}>
+            <rect x="22" y="40" width="24" height="24" rx="6" /><rect x="56" y="40" width="24" height="24" rx="6" /><rect x="22" y="80" width="24" height="24" rx="6" /><rect x="56" y="80" width="24" height="24" rx="6" /><rect x="90" y="80" width="24" height="24" rx="6" /><rect x="124" y="80" width="24" height="24" rx="6" /><rect x="22" y="120" width="24" height="24" rx="6" /><rect x="56" y="120" width="24" height="24" rx="6" /><rect x="90" y="120" width="24" height="24" rx="6" /><rect x="124" y="120" width="24" height="24" rx="6" /><rect x="22" y="160" width="24" height="24" rx="6" /><rect x="56" y="160" width="24" height="24" rx="6" /><rect x="90" y="160" width="24" height="24" rx="6" /><rect x="124" y="160" width="24" height="24" rx="6" />
+          </g>
+          {/* The call. Full screen first; when the app goes to the background it shrinks into
+              the PiP window in the top corner (see .call in the CSS). */}
+          <g className={styles.call}>
+            <rect x="7" y="7" width="146" height="222" rx="18" className={styles.video} />
+            <circle cx="80" cy="96" r="22" className={styles.person} />
+            <path d="M38 170 a42 38 0 0 1 84 0 v12 h-84 Z" className={styles.person} />
+            {/* You, small, inside the call; and the call controls. Both go when it is PiP. */}
+            <g className={styles.inCall}>
+              <rect x="108" y="30" width="34" height="48" rx="6" className={styles.self} />
+              <circle cx="56" cy="206" r="9" className={styles.control} />
+              <circle cx="80" cy="206" r="9" className={styles.control} />
+              <circle cx="104" cy="206" r="9" className={styles.end} />
+            </g>
+          </g>
           {/* Front camera. */}
           <rect x="62" y="14" width="36" height="9" rx="4.5" className={styles.notch} />
-          {/* The PiP window: you, small, in the corner. */}
-          <rect x="102" y="32" width="40" height="56" rx="7" className={styles.pip} />
-          <circle cx="122" cy="54" r="7" className={styles.pipPerson} />
-          <path d="M110 80 a12 11 0 0 1 24 0 Z" className={styles.pipPerson} />
-          {/* Call controls; the last one ends the call. */}
-          <circle cx="56" cy="206" r="9" className={styles.control} />
-          <circle cx="80" cy="206" r="9" className={styles.control} />
-          <circle cx="104" cy="206" r="9" className={styles.end} />
         </>
       );
     case "JavaScript":

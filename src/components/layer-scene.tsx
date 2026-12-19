@@ -5,8 +5,8 @@ import styles from "./layer-stack.module.css";
 
 /**
  * The parts of the hero phone that need script:
- * - it opens once, 1 s after it is on screen ([data-open]; CSS eases --p from 0 to 1 over 1 s);
- *   with reduced motion it opens at once, with no ease.
+ * - it plays once when on screen: [data-pip] (the call shrinks into PiP), then [data-open]
+ *   (CSS eases --p from 0 to 1); with reduced motion both are set at once, with no ease.
  * - Each side label sits level with its slab's right corner, with a line that ends on it.
  */
 export function LayerScene({ children }: { children: React.ReactNode }) {
@@ -38,20 +38,24 @@ export function LayerScene({ children }: { children: React.ReactNode }) {
     placeLabels();
     window.addEventListener("resize", placeLabels);
 
-    // Open 1 s after the phone is mostly on screen; the 1 s CSS ease makes it open at 2 s.
-    let timer = 0;
+    // Once the phone is mostly on screen: the call goes PiP at 0.6 s (the app goes to the
+    // background), then the layers open at 1.2 s; the CSS eases make it all done by about 2 s.
+    const timers: number[] = [];
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        timer = window.setTimeout(() => (scene.dataset.open = ""), reduce ? 0 : 1000);
+        const go = (key: "pip" | "open", ms: number) =>
+          timers.push(window.setTimeout(() => (scene.dataset[key] = ""), reduce ? 0 : ms));
+        go("pip", 600);
+        go("open", 1200);
       },
       { threshold: 0.5 },
     );
     io.observe(scene);
     return () => {
       io.disconnect();
-      clearTimeout(timer);
+      timers.forEach(clearTimeout);
       window.removeEventListener("resize", placeLabels);
     };
   }, []);
