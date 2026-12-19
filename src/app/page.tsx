@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowDown } from "iconoir-react";
 import { Container, Eyebrow, Section } from "@/components/container";
 import { ContactBlock } from "@/components/contact-block";
-import { ProjectCard, ProjectRow } from "@/components/project-card";
+import { ProjectRow, ProjectTile } from "@/components/project-card";
 import { buttonVariants } from "@/components/ui/button";
 import { education, experience } from "@/content/experience";
 import { featuredProjects, moreProjects } from "@/content/projects";
@@ -15,9 +15,9 @@ export default function Home() {
     <>
       <Hero />
       <Section id="work" label="Selected work" title="Work I've shipped">
-        <div>
+        <div className="grid gap-6 sm:grid-cols-2">
           {featuredProjects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+            <ProjectTile key={p.slug} project={p} />
           ))}
         </div>
         <h3 className="mt-16 mb-2 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">More work</h3>

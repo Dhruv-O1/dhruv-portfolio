@@ -21,6 +21,17 @@ export type Project = {
   /** What the visitor can see of the code. */
   codeNote: string;
   featured?: boolean;
+  /** Home-page tile: a drawn screen, a short title, one outcome line, 1–3 chips that differ per project. */
+  tile?: ProjectTile;
+};
+
+export type ProjectScreen = "chat" | "pip" | "website" | "test-run";
+
+export type ProjectTile = {
+  title: string;
+  outcome: string;
+  chips: string[];
+  screen: ProjectScreen;
 };
 
 export const projects: Project[] = [
@@ -45,6 +56,7 @@ export const projects: Project[] = [
     links: [{ label: "PostApp on Google Play", href: "https://play.google.com/store/apps/details?id=com.postappavandroid" }],
     codeNote: "Private (employer). The work is described here; the code is not shown.",
     featured: true,
+    tile: { title: "End-to-end encrypted chat", outcome: "Message delay: 2–3 s → under 1 s", chips: ["Android", "AES-GCM"], screen: "chat" },
   },
   {
     slug: "native-swift-ios",
@@ -69,6 +81,7 @@ export const projects: Project[] = [
     ],
     codeNote: "Private (employer). The store links are public.",
     featured: true,
+    tile: { title: "Native Swift modules", outcome: "Two Android-only apps now run on iOS", chips: ["Swift", "PiP", "Bluetooth"], screen: "pip" },
   },
   {
     slug: "shree-umiya-timbers",
@@ -96,6 +109,7 @@ export const projects: Project[] = [
     // The CV's repo link is 404. Do not link it until it is public.
     codeNote: "Paid client project. The live site is public; the repository is not.",
     featured: true,
+    tile: { title: "Shree Umiya Timbers", outcome: "9–10 regular clients came through the site (client-reported)", chips: ["Next.js", "SEO"], screen: "website" },
   },
   {
     slug: "oq-pq-validation",
@@ -116,6 +130,7 @@ export const projects: Project[] = [
     metrics: [{ value: "3 countries", label: "where the platform is used" }],
     codeNote: "Private (employer).",
     featured: true,
+    tile: { title: "OQ/PQ validation automation", outcome: "Replaced a manual, outsourced process", chips: ["Playwright", "TypeScript"], screen: "test-run" },
   },
   {
     slug: "chat-screen-refactor",

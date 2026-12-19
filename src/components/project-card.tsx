@@ -1,29 +1,42 @@
 import Link from "next/link";
 import { ArrowUpRight } from "iconoir-react";
+import { ProjectScreenArt } from "@/components/device-screens";
 import type { Project } from "@/content/projects";
 
-export function ProjectCard({ project }: { project: Project }) {
+/**
+ * Project tile: the whole tile is one link. A drawn screen fills most of it, then a short title,
+ * one outcome line and 1–3 chips. Layered shadow because it can be clicked (DESIGN.md).
+ */
+export function ProjectTile({ project }: { project: Project }) {
+  const tile = project.tile;
+  if (!tile) return null;
   return (
-    <article className="group relative grid gap-4 border-b border-border py-8 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-6">
-      <div>
-        <p className="mb-2 font-mono text-xs tracking-wide text-muted-foreground uppercase">
-          {project.where}
-          {project.status ? <span className="ml-2 text-link">· {project.status}</span> : null}
-        </p>
-        <h3 className="font-heading text-2xl leading-snug sm:text-[1.75rem]">
-          <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0">
-            <span className="bg-gradient-to-r from-link to-link bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_1px] motion-reduce:transition-none">
-              {project.title}
-            </span>
-          </Link>
-        </h3>
-        <p className="mt-3 max-w-2xl text-muted-foreground">{project.summary}</p>
-        <p className="mt-4 text-sm text-foreground/80">{project.stack.slice(0, 5).join(" · ")}</p>
+    <article className="group relative flex flex-col rounded-xl bg-card p-3 shadow-tile outline-offset-4 transition-[translate,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-tile-hover has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-muted">
+        <ProjectScreenArt screen={tile.screen} />
       </div>
-      <ArrowUpRight
-        aria-hidden="true"
-        className="hidden size-6 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-link sm:block motion-reduce:transition-none"
-      />
+      <div className="flex flex-1 flex-col gap-2 px-2 pt-4 pb-2">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="font-heading text-xl leading-tight">
+            <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none">
+              {tile.title}
+            </Link>
+          </h3>
+          <ArrowUpRight className="mt-0.5 size-5 shrink-0 text-muted-foreground transition-[translate,color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-link motion-reduce:transition-none" />
+        </div>
+        <p className="text-sm text-muted-foreground">
+          {/* A client project named after its client would repeat the title, so name the kind instead. */}
+          {project.where === tile.title ? `${project.kind} project` : project.where}
+        </p>
+        <p className="font-medium">{tile.outcome}</p>
+        <ul className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Main tools">
+          {tile.chips.map((c) => (
+            <li key={c} className="rounded-sm border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground">
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
     </article>
   );
 }
