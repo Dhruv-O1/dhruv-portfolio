@@ -13,7 +13,7 @@ export function ProjectTile({ project }: { project: Project }) {
   return (
     <article className="group relative flex flex-col rounded-xl bg-card p-3 shadow-tile outline-offset-4 transition-[translate,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-tile-hover has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-muted">
-        <ProjectScreenArt screen={tile.screen} />
+        <ProjectScreenArt screen={tile.screen} shot={tile.shot} />
       </div>
       <div className="flex flex-1 flex-col gap-2 px-2 pt-4 pb-2">
         <div className="flex items-start justify-between gap-4">

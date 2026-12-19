@@ -1,11 +1,23 @@
-import type { ProjectScreen } from "@/content/projects";
+import Image from "next/image";
+import type { ProjectTile } from "@/content/projects";
 
 // Drawn stand-ins for real app screens. They use only theme tokens, so they follow light and dark.
 // Replace one with a real screenshot when it is ready (employer apps: only what is already public).
 // All of it is decoration: the tile's text says the same thing, so screen readers skip it.
 // Sizes inside the frames use cqw (percent of the frame width), so the drawing scales as one picture.
 
-export function ProjectScreenArt({ screen }: { screen: ProjectScreen }) {
+export function ProjectScreenArt({ screen, shot }: Pick<ProjectTile, "screen" | "shot">) {
+  if (shot) {
+    // Same flat outline as the drawn phones; the frame takes the screenshot's own shape.
+    return (
+      <div
+        className="h-[84%] overflow-hidden rounded-[13%/6.5%] border-2 border-control bg-background"
+        style={{ aspectRatio: `${shot.src.width} / ${shot.src.height}` }}
+      >
+        <Image src={shot.src} alt={shot.alt} placeholder="blur" sizes="(min-width: 640px) 200px, 160px" className="size-full object-cover" />
+      </div>
+    );
+  }
   switch (screen) {
     case "chat":
       return (

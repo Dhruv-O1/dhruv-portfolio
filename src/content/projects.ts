@@ -1,3 +1,6 @@
+import type { StaticImageData } from "next/image";
+import postappPrivateChat from "@/assets/screens/postapp-private-chat.png";
+
 // Case studies from ABOUT-ME §5. Employer work: describe it, never link to or show its code.
 
 export type ProjectLink = { label: string; href: string };
@@ -31,7 +34,10 @@ export type ProjectTile = {
   title: string;
   outcome: string;
   chips: string[];
+  /** Drawn screen, used when there is no real screenshot. */
   screen: ProjectScreen;
+  /** Real screenshot (only what is already public). Shown inside the same flat phone frame. */
+  shot?: { src: StaticImageData; alt: string };
 };
 
 export const projects: Project[] = [
@@ -56,7 +62,9 @@ export const projects: Project[] = [
     links: [{ label: "PostApp on Google Play", href: "https://play.google.com/store/apps/details?id=com.postappavandroid" }],
     codeNote: "Private (employer). The work is described here; the code is not shown.",
     featured: true,
-    tile: { title: "End-to-end encrypted chat", outcome: "Message delay: 2–3 s → under 1 s", chips: ["Android", "AES-GCM"], screen: "chat" },
+    tile: { title: "End-to-end encrypted chat", outcome: "Message delay: 2–3 s → under 1 s", chips: ["Android", "AES-GCM"], screen: "chat",
+      // Cut from PostApp's public Google Play listing image, straightened.
+      shot: { src: postappPrivateChat, alt: "PostApp private chat screen with read receipts and a shared photo" } },
   },
   {
     slug: "native-swift-ios",
