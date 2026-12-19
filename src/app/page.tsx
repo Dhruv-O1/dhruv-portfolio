@@ -50,7 +50,7 @@ function Hero() {
           <li>{profile.availability}</li>
         </ul>
 
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-center">
           <div>
             <h1 className="font-heading text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-6xl">
               I build React Native apps, down to the native Swift layer.

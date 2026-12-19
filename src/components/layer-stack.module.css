@@ -1,109 +1,265 @@
 /* Signature move: the app as a stack of layers, from the screen down to the chip.
-   Pure CSS 3D. The slabs are decoration; the list next to them carries the meaning. */
+   Pure CSS 3D; layer-scene.tsx adds the cursor tilt and lines the side labels up.
+   The slabs are decoration; the list under them carries the meaning. */
+
+/* One transform per slab: spread (load) + float (idle) + lift (hover) add up. */
+@property --spread { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --float { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .scene {
+  --gap: 54px;
+  --w: 160px;
+  --h: 236px;
+  --shift: -62px;
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
-  height: 400px;
+  height: 420px;
   perspective: 1400px;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  transform: translateX(var(--shift)) rotateY(var(--tx, 0deg)) rotateX(var(--ty, 0deg));
 }
 
 .stack {
   position: relative;
-  width: 170px;
-  height: 250px;
+  width: var(--w);
+  height: var(--h);
   transform-style: preserve-3d;
   /* Shift down first: the raised layers rise above the box. */
-  transform: translateY(64px) rotateX(56deg) rotateZ(-42deg);
+  transform: translateY(70px) rotateX(56deg) rotateZ(-42deg);
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  --z: calc(var(--i) * var(--gap));
 }
 
 .layer {
-  --z: calc(var(--i) * 58px);
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: space-between;
-  padding: 16px;
-  box-sizing: border-box;
-  border-radius: 22px;
+  border-radius: 20px;
   border: 1px solid var(--border);
-  transform: translateZ(var(--z));
+  transform: translateZ(calc(var(--z) * var(--spread) + var(--float) + var(--lift)));
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    --lift 240ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 220ms ease-out;
-  animation: spread 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc((4 - var(--i)) * 70ms + 150ms);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-stretch: 87.5%;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  animation:
+    spread 900ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    float 4.6s ease-in-out infinite alternate;
+  animation-delay:
+    calc((4 - var(--i)) * 70ms + 150ms),
+    calc(var(--i) * -0.9s);
 }
 
 /* Layers fold out from one flat slab, once, when the page loads. */
 @keyframes spread {
-  from {
-    transform: translateZ(0);
-  }
+  from { --spread: 0; }
+}
+/* Then they drift a little, each out of step with the next. */
+@keyframes float {
+  from { --float: -4px; }
+  to { --float: 4px; }
 }
 
-/* Top to bottom: lighter to darker. The native layer gets the accent. */
-.ui { background: var(--card); color: var(--foreground); }
-.js { background: var(--muted); color: var(--foreground); }
+/* Top to bottom: glass over solid, light over dark. The native layer gets the accent. */
+.ui {
+  background: color-mix(in oklab, var(--card) 55%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  color: var(--foreground);
+}
+.js {
+  background: color-mix(in oklab, var(--muted) 62%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+  color: var(--foreground);
+}
 .bridge { background: var(--border); color: var(--foreground); }
-.swift { background: var(--highlight); color: var(--highlight-foreground); border-color: transparent; }
+.swift { background: var(--highlight); color: var(--highlight-foreground); border-color: transparent; --flash: var(--foreground); }
 .hardware { background: var(--foreground); color: var(--background); border-color: transparent; }
 
-.bars {
-  display: grid;
-  gap: 8px;
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-.bars span {
-  height: 8px;
-  border-radius: 4px;
-  background: currentColor;
-  opacity: 0.12;
-}
-.bars span:nth-child(1) { width: 70%; }
-.bars span:nth-child(2) { width: 45%; margin-left: auto; opacity: 0.5; background: var(--highlight); }
-.bars span:nth-child(3) { width: 60%; }
+.faint { fill: currentColor; opacity: 0.12; }
+.accent { fill: var(--highlight); opacity: 0.85; }
+.line { fill: none; stroke: currentColor; stroke-opacity: 0.25; stroke-width: 1.5; }
+.code { fill: currentColor; font-family: var(--font-mono); font-size: 9.5px; opacity: 0.75; }
+.stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.solid { fill: currentColor; }
+.thin { stroke-width: 1.5; opacity: 0.6; }
 
-.chip {
-  align-self: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 8px;
-  border: 2px solid currentColor;
-  opacity: 0.6;
+/* The slab flashes as the signal passes through it. */
+.layer::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 22px;
+  box-shadow: 0 0 0 2px var(--flash, var(--highlight));
+  opacity: 0;
+  animation: flash 4.8s linear infinite;
+  animation-delay: calc(1.3s + (0.58 - var(--i) * 0.117) * 4.8s);
+}
+@keyframes flash {
+  0% { opacity: 1; }
+  9%,
+  100% { opacity: 0; }
 }
 
-/* Hover or focus a line in the list: its slab lifts, the others step back. */
+/* Exploded-view posts: dashed lines through the four corners, top to bottom. */
+.post {
+  position: absolute;
+  width: 0;
+  height: calc(var(--gap) * 4);
+  border-left: 1.5px dashed color-mix(in oklab, var(--foreground) 35%, transparent);
+  transform-origin: top;
+  transform: rotateX(90deg);
+  animation: show 500ms ease-out 900ms both;
+}
+.tl { left: 6px; top: 6px; }
+.tr { left: calc(100% - 6px); top: 6px; }
+.br { left: calc(100% - 6px); top: calc(100% - 6px); }
+.bl { left: 6px; top: calc(100% - 6px); }
+@keyframes show {
+  from { opacity: 0; }
+}
+
+/* The signal: a yellow dot that rides the front post from the screen down to the chip.
+   The counter-rotation keeps it facing the viewer. */
+.signal {
+  position: absolute;
+  left: 6px;
+  top: calc(100% - 6px);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--highlight);
+  box-shadow: 0 0 0 2px var(--foreground);
+  opacity: 0;
+  animation: fall 4.8s infinite;
+  animation-delay: 1.3s;
+}
+@keyframes fall {
+  0% { transform: translateZ(calc(var(--gap) * 4 + 24px)) rotateZ(42deg) rotateX(-56deg); opacity: 0; animation-timing-function: ease-out; }
+  8% { transform: translateZ(calc(var(--gap) * 4 + 24px)) rotateZ(42deg) rotateX(-56deg); opacity: 1; animation-timing-function: linear; }
+  58% { transform: translateZ(4px) rotateZ(42deg) rotateX(-56deg) scale(1); opacity: 1; animation-timing-function: ease-out; }
+  66% { transform: translateZ(4px) rotateZ(42deg) rotateX(-56deg) scale(1.6); opacity: 1; }
+  80%,
+  100% { transform: translateZ(4px) rotateZ(42deg) rotateX(-56deg) scale(1); opacity: 0; }
+}
+
+/* A still, invisible copy of each slab's plane; its anchor is the slab's right corner. */
+.ghost {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateZ(var(--z));
+}
+.anchor {
+  position: absolute;
+  left: calc(100% - 6px);
+  top: calc(100% - 6px);
+  width: 1px;
+  height: 1px;
+}
+
+/* Side labels: placed by layer-scene.tsx (--lx on the scene, --y and --reach on each). */
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease-out 700ms;
+}
+.scene[data-placed] .labels { opacity: 1; }
+.label {
+  position: absolute;
+  left: var(--lx, 70%);
+  top: var(--y, 0);
+  translate: 0 -50%;
+  pointer-events: auto;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--foreground);
+  white-space: nowrap;
+  transition: color 150ms;
+  animation: labelFloat 4.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+/* The leader line runs back to the slab's corner, ending in a dot. */
+.label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  width: calc(var(--reach, 40px) - 8px);
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+.label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--reach, 40px) - 3px);
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+/* Same drift as its slab (4px up and down in depth ≈ 3.3px on screen). */
+@keyframes labelFloat {
+  from { transform: translateY(3.3px); }
+  to { transform: translateY(-3.3px); }
+}
+
+/* Hover or focus a line in the list, a label or a slab: its slab lifts, the others step back. */
 .root:has([data-layer]:is(:hover, :focus-visible)) .layer { opacity: 0.4; }
-.root:has([data-layer="0"]:is(:hover, :focus-visible)) .layer[data-layer="0"],
-.root:has([data-layer="1"]:is(:hover, :focus-visible)) .layer[data-layer="1"],
-.root:has([data-layer="2"]:is(:hover, :focus-visible)) .layer[data-layer="2"],
-.root:has([data-layer="3"]:is(:hover, :focus-visible)) .layer[data-layer="3"],
-.root:has([data-layer="4"]:is(:hover, :focus-visible)) .layer[data-layer="4"] {
+.root:has([data-layer]:is(:hover, :focus-visible)) .label { color: var(--muted-foreground); }
+.root:has([data-layer="0"]:is(:hover, :focus-visible)) :is(.layer[data-layer="0"], .label[data-layer="0"]),
+.root:has([data-layer="1"]:is(:hover, :focus-visible)) :is(.layer[data-layer="1"], .label[data-layer="1"]),
+.root:has([data-layer="2"]:is(:hover, :focus-visible)) :is(.layer[data-layer="2"], .label[data-layer="2"]),
+.root:has([data-layer="3"]:is(:hover, :focus-visible)) :is(.layer[data-layer="3"], .label[data-layer="3"]),
+.root:has([data-layer="4"]:is(:hover, :focus-visible)) :is(.layer[data-layer="4"], .label[data-layer="4"]) {
   opacity: 1;
-  transform: translateZ(calc(var(--z) + 26px));
+  --lift: 26px;
+}
+.root:has([data-layer="0"]:is(:hover, :focus-visible)) .label[data-layer="0"],
+.root:has([data-layer="1"]:is(:hover, :focus-visible)) .label[data-layer="1"],
+.root:has([data-layer="2"]:is(:hover, :focus-visible)) .label[data-layer="2"],
+.root:has([data-layer="3"]:is(:hover, :focus-visible)) .label[data-layer="3"],
+.root:has([data-layer="4"]:is(:hover, :focus-visible)) .label[data-layer="4"] {
+  color: var(--link);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer {
+  .layer,
+  .label,
+  .post { animation: none; }
+  .layer { transition: opacity 120ms linear; }
+  .layer::after { animation: none; }
+  .signal {
     animation: none;
-    transition: opacity 120ms linear;
+    opacity: 1;
+    transform: translateZ(4px) rotateZ(42deg) rotateX(-56deg);
   }
-  .root:has([data-layer]:is(:hover, :focus-visible)) .layer {
-    transform: translateZ(var(--z));
-  }
+  .root:has([data-layer]:is(:hover, :focus-visible)) .layer { --lift: 0px; }
 }
 
 @media (max-width: 639px) {
-  .scene { height: 330px; }
-  .stack { transform: translateY(52px) rotateX(56deg) rotateZ(-42deg); }
-  .stack { width: 140px; height: 206px; }
-  .layer { --z: calc(var(--i) * 46px); padding: 12px; font-size: 10px; }
-  .chip { width: 44px; height: 44px; }
+  .scene { --gap: 44px; --w: 132px; --h: 195px; --shift: -46px; height: 340px; }
+  .stack { transform: translateY(56px) rotateX(56deg) rotateZ(-42deg); }
+  .label { font-size: 13px; }
 }

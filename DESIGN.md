@@ -11,6 +11,11 @@ The tokens live in `src/app/globals.css`. The fonts are set in `src/app/layout.t
 - **Projects: a tile with a real screen.** The screen takes 60–70% of the tile, then the title, one outcome line and 1–3 chips. Experience and writing stay as lists.
 - **Shadows: layered and tinted, one light source from above.** Only on things that can be clicked or that float (project tiles, the phone frame). In dark mode: a lighter surface and a top highlight, no shadow.
 - **Signature move: the layer stack.** UI → JavaScript → Bridge → Swift → Hardware. Deeper layers use darker steps; the native layer gets the accent. Load a static picture first, 3D later.
+  - Every slab shows what it is: chat bubbles (UI), code (JavaScript), two-way arrows (Bridge), PiP window + Bluetooth (Swift), chip, lens and key (Hardware). Lower slabs keep their drawing in the front band, the only part that shows.
+  - UI and JavaScript are glass, so the layers below show through. Dashed exploded-view posts run through the four corners.
+  - Motion: a yellow dot rides the front post from the screen to the chip every 4.8 s and each slab flashes as it passes; slabs drift ±4 px, out of step; on desktop the stack turns up to 7° toward the cursor.
+  - Names sit in a column to the right, each on a line to its slab's right corner (placed by `layer-scene.tsx`). Hover a name, a list line or a slab: that slab lifts.
+  - Reduced motion: no spread, drift, signal or tilt; the dot rests on the chip.
 - **Radius: 6 / 12 / 20 px.** 6 for inputs and chips, 12 for cards, 20 for large panels. Inner radius = outer radius − padding.
 - **Device frame: flat outline.** One style for every app screen. Phone corners about 12–13% of the screen width.
 - **Chips:** only filters, or 1–3 facts that differ per item. **Badges:** only exceptions. No pill above the headline.
