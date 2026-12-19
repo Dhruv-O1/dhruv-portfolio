@@ -62,12 +62,18 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
   return (
     <>
         <header className="mt-10 max-w-4xl">
-          <Eyebrow>
-            {project.kind} · {project.where}
-            {project.when ? ` · ${project.when}` : ""}
-            {project.status ? <span className="text-link"> · {project.status}</span> : null}
-          </Eyebrow>
-          <h1 className="mt-4 font-heading text-4xl leading-[1.05] tracking-tight sm:text-6xl">{project.title}</h1>
+          {/* Labelled facts instead of one line joined by separator symbols. */}
+          <dl className="flex flex-wrap gap-x-10 gap-y-3 text-sm">
+            <ProjectFact label="Type">{project.kind}</ProjectFact>
+            <ProjectFact label="Where">{project.where}</ProjectFact>
+            {project.when ? <ProjectFact label="When">{project.when}</ProjectFact> : null}
+            {project.status ? (
+              <ProjectFact label="Status">
+                <span className="text-link">{project.status}</span>
+              </ProjectFact>
+            ) : null}
+          </dl>
+          <h1 className="mt-8 font-heading text-4xl leading-[1.05] tracking-tight sm:text-6xl">{project.title}</h1>
           <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{project.summary}</p>
         </header>
 
@@ -157,6 +163,15 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
           ) : null}
         </nav>
     </>
+  );
+}
+
+function ProjectFact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <dt className="font-mono text-xs tracking-wide text-muted-foreground uppercase">{label}</dt>
+      <dd className="mt-1">{children}</dd>
+    </div>
   );
 }
 

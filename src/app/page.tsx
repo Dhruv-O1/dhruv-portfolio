@@ -42,9 +42,12 @@ function Hero() {
   return (
     <section className="pt-16 pb-12 sm:pt-28 sm:pb-20">
       <Container>
-        <Eyebrow className="mb-8">
-          {profile.location} · {profile.locationNote} · {profile.availability}
-        </Eyebrow>
+        {/* Separate facts, grouped by space instead of a separator symbol. */}
+        <ul className="mb-8 flex flex-wrap gap-x-8 gap-y-1 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
+          <li>{profile.location}</li>
+          <li>{profile.locationNote}</li>
+          <li>{profile.availability}</li>
+        </ul>
 
         <h1 className="max-w-5xl font-heading text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
           I build React Native apps, down to the native Swift layer.

@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: "End-to-end encrypted chat: hybrid encryption and faster delivery",
     summary:
       "Moved a production chat app to per-conversation AES-GCM keys, which made group chat possible, and cut message delay from 2–3 s to under 1 s.",
-    where: "Soinsys LLP · PostApp",
+    where: "PostApp, at Soinsys LLP",
     kind: "Employer",
     stack: ["React Native (Android)", "WebSockets", "Laravel backend", "SQLite on device", "Android Keystore", "FCM"],
     problem:
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     title: "Native Swift modules and taking two apps to iOS",
     summary:
       "Wrote native Swift modules for Picture-in-Picture and Bluetooth, and got two Android-only React Native apps running on iOS for the first time.",
-    where: "Soinsys LLP · HiliCare and Hili PMS",
+    where: "HiliCare and Hili PMS, at Soinsys LLP",
     kind: "Employer",
     stack: ["React Native", "Swift", "Xcode", "iOS capabilities", "App Store Connect", "Google Play Console"],
     actions: [

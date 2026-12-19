@@ -88,7 +88,7 @@ function PipScreen() {
       <span className="h-[5cqw] w-2/5 rounded-[2cqw] bg-muted" />
       {/* The floating Picture-in-Picture window, written in Swift. */}
       <span className="absolute right-[6cqw] bottom-[8cqw] flex aspect-[2/3] w-[48%] items-end justify-center rounded-[5cqw] bg-foreground pb-[4cqw] font-mono text-[6cqw] whitespace-nowrap text-background shadow-float">
-        PiP · Swift
+        Swift PiP
       </span>
     </div>
   );
