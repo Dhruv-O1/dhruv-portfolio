@@ -41,7 +41,7 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="pt-16 pb-12 sm:pt-28 sm:pb-20">
+    <section className="pt-12 pb-12 sm:pt-16 sm:pb-20">
       <Container>
         {/* Separate facts, grouped by space instead of a separator symbol. */}
         <ul className="mb-8 flex flex-wrap gap-x-8 gap-y-1 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
@@ -50,8 +50,8 @@ function Hero() {
           <li>{profile.availability}</li>
         </ul>
 
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-center">
-          <div>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start">
+          <div className="lg:pt-10">
             <h1 className="font-heading text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-6xl">
               I build React Native apps, down to the native Swift layer.
             </h1>
