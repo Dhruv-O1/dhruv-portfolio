@@ -1,0 +1,75 @@
+/* Packet motion. Every movement is short and starts fast (ease-out), per DESIGN.md. */
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fill {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The closed flap folds down from upright when Packet is delivered. */
+.flap {
+  transform-box: view-box;
+  transform-origin: 40px 26px;
+  animation: fold 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fold {
+  from { transform: scaleY(-1); }
+  to { transform: scaleY(1); }
+}
+
+/* Lock charm: hangs tilted with the shackle up; when delivered it straightens and clicks shut. */
+.lock {
+  transform-box: view-box;
+  transform-origin: 76px 22px;
+  transform: rotate(14deg);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lock[data-locked="true"] {
+  transform: rotate(0);
+}
+.shackle {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(-3px);
+}
+.lock[data-locked="true"] .shackle {
+  transform: translateY(0);
+}
+
+/* Blink every few seconds while idle. */
+.eyes circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.6s infinite;
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+/* The tap squish and the wiggle run in packet.tsx with the Web Animations API, so they restart on every tap. */
+
+.burst {
+  transform-box: view-box;
+  transform-origin: 40px 40px;
+  animation: burst 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes burst {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill, .letter, .lock, .shackle { transition: none; }
+  .eyes circle, .flap, .burst { animation: none; }
+}
