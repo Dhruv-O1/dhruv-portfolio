@@ -80,7 +80,7 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
         {project.metrics?.length ? (
           <dl className="mt-14 grid gap-6 border-y border-foreground py-8 sm:grid-cols-2 lg:grid-cols-3">
             {project.metrics.map((m) => (
-              <div key={m.label}>
+              <div key={m.label} data-win={`${m.value} ${m.label}`}>
                 <dt className="sr-only">{m.label}</dt>
                 <dd>
                   <span className="block font-heading text-4xl text-link sm:text-5xl">{m.value}</span>

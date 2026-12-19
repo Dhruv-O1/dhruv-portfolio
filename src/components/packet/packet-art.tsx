@@ -1,22 +1,50 @@
+import type { CSSProperties } from "react";
 import styles from "./packet.module.css";
 
 // Packet: a sealed encrypted message with a face. Pure SVG; theme tokens give the colours,
 // so it follows light and dark. Level 0 is an empty grey envelope; 6 is sealed and delivered.
 // Cute rules: round squat body, big low face, shiny eyes, blush. The lock is a charm on the
 // corner, never on the face.
+//
+// The face follows the CSS variables --lx and --ly (-1 to 1), set by the parent, so it can look
+// at the cursor without a React render per mouse move.
 
 export const LEVELS = 6;
 
-const BLUSH = "#ff8fa3";
+export type PacketEyes = "auto" | "happy" | "closed" | "spiral";
 
-export function PacketArt({ level }: { level: number }) {
+const BLUSH = "#ff8fa3";
+/** Stamp colours, in the order the sections are visited. */
+export const STAMP_COLOURS = ["#7cc6ff", "#9be08b", "#ff8fa3", "#c4a5ff"];
+const STAMP_SPOTS = [
+  { x: 1, y: 36, r: -10 },
+  { x: 76, y: 44, r: 8 },
+  { x: 2, y: 56, r: 6 },
+  { x: 75, y: 62, r: -7 },
+];
+
+type Props = {
+  level: number;
+  eyes?: PacketEyes;
+  /** Night cap, worn at the visitor's night time. */
+  cap?: boolean;
+  /** Section stamps collected (0–4). */
+  stamps?: number;
+  /** 404 page: the face looks left and right on its own. */
+  lookAround?: boolean;
+  /** clipPath ids must be unique on the page. */
+  id?: string;
+};
+
+export function PacketArt({ level, eyes = "auto", cap = false, stamps = 0, lookAround = false, id = "packet" }: Props) {
   const delivered = level >= LEVELS;
   const ink = level > 0 ? "var(--foreground)" : "var(--control)";
+  const shownEyes = eyes === "auto" ? (delivered ? "happy" : "dot") : eyes;
 
   return (
     <svg viewBox="0 0 88 82" className={styles.art} aria-hidden="true">
       <defs>
-        <clipPath id="packet-body">
+        <clipPath id={`${id}-body`}>
           <rect x="8" y="28" width="72" height="50" rx="18" />
         </clipPath>
       </defs>
@@ -46,7 +74,7 @@ export function PacketArt({ level }: { level: number }) {
 
       {/* Body, then the highlighter fill rising from the bottom, clipped to the body. */}
       <rect x="8" y="28" width="72" height="50" rx="18" fill="var(--background)" />
-      <g clipPath="url(#packet-body)">
+      <g clipPath={`url(#${id}-body)`}>
         <rect
           x="8"
           y="28"
@@ -64,38 +92,60 @@ export function PacketArt({ level }: { level: number }) {
         <path d="M15 31 Q44 50 73 31" fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" className={styles.flap} />
       ) : null}
 
-      {/* Blush: appears with the first tap and grows warmer. */}
-      {level > 0 ? (
-        <g fill={BLUSH} opacity={0.25 + (level / LEVELS) * 0.5}>
-          <ellipse cx="24" cy="64" rx="5" ry="3" />
-          <ellipse cx="64" cy="64" rx="5" ry="3" />
-        </g>
-      ) : null}
+      {/* Face: blush, eyes and mouth move together to look at things. */}
+      <g className={lookAround ? `${styles.face} ${styles.lookAround}` : styles.face}>
+        {level > 0 ? (
+          <g fill={BLUSH} opacity={0.25 + (level / LEVELS) * 0.5}>
+            <ellipse cx="24" cy="64" rx="5" ry="3" />
+            <ellipse cx="64" cy="64" rx="5" ry="3" />
+          </g>
+        ) : null}
 
-      {/* Eyes: big and shiny; happy arcs when delivered. */}
-      {delivered ? (
-        <g fill="none" stroke={ink} strokeWidth="2.6" strokeLinecap="round">
-          <path d="M27 57 Q32 51 37 57" />
-          <path d="M51 57 Q56 51 61 57" />
+        <g className={styles.pupils}>
+          {shownEyes === "happy" ? (
+            <g fill="none" stroke={ink} strokeWidth="2.6" strokeLinecap="round">
+              <path d="M27 57 Q32 51 37 57" />
+              <path d="M51 57 Q56 51 61 57" />
+            </g>
+          ) : shownEyes === "closed" ? (
+            <g fill="none" stroke={ink} strokeWidth="2.6" strokeLinecap="round">
+              <path d="M27 56 Q32 59.5 37 56" />
+              <path d="M51 56 Q56 59.5 61 56" />
+            </g>
+          ) : shownEyes === "spiral" ? (
+            <g fill="none" stroke={ink} strokeWidth="1.8" className={styles.spiral}>
+              <circle cx="32" cy="56" r="4.6" />
+              <path d="M32 56 m-1.6 0 a1.6 1.6 0 1 1 1.6 1.6" />
+              <circle cx="56" cy="56" r="4.6" />
+              <path d="M56 56 m-1.6 0 a1.6 1.6 0 1 1 1.6 1.6" />
+            </g>
+          ) : (
+            <g className={styles.eyes}>
+              <circle cx="32" cy="56" r="4.4" fill={ink} />
+              <circle cx="56" cy="56" r="4.4" fill={ink} />
+              <circle cx="30.6" cy="54.4" r="1.5" fill="var(--background)" />
+              <circle cx="54.6" cy="54.4" r="1.5" fill="var(--background)" />
+            </g>
+          )}
         </g>
-      ) : (
-        <g className={styles.eyes}>
-          <circle cx="32" cy="56" r="4.4" fill={ink} />
-          <circle cx="56" cy="56" r="4.4" fill={ink} />
-          <circle cx="30.6" cy="54.4" r="1.5" fill="var(--background)" />
-          <circle cx="54.6" cy="54.4" r="1.5" fill="var(--background)" />
-        </g>
-      )}
 
-      {/* Mouth. */}
-      <path
-        d={mouth(level)}
-        fill={delivered ? ink : "none"}
-        stroke={ink}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+        <path
+          d={mouth(level, shownEyes)}
+          fill={delivered && shownEyes === "happy" ? ink : "none"}
+          stroke={ink}
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Stamps: one sticker per section visited, stuck over the edges like a well-travelled letter. */}
+      {STAMP_SPOTS.slice(0, stamps).map((s, i) => (
+        <g key={i} className={styles.stamp} style={{ "--r": `${s.r}deg` } as CSSProperties}>
+          <rect x={s.x} y={s.y} width="11" height="11" rx="1.5" fill={STAMP_COLOURS[i]} stroke="var(--foreground)" strokeWidth="1.4" strokeDasharray="2 1.2" />
+          <circle cx={s.x + 5.5} cy={s.y + 5.5} r="2" fill="var(--background)" />
+        </g>
+      ))}
 
       {/* Padlock charm on the corner: tilted and open while filling, clicks shut and straightens when delivered. */}
       <g className={styles.lock} data-locked={delivered}>
@@ -103,14 +153,25 @@ export function PacketArt({ level }: { level: number }) {
         <rect x="69" y="22.5" width="14" height="11" rx="3.5" fill={ink} />
         <circle cx="76" cy="28" r="1.6" fill={delivered ? "var(--highlight)" : "var(--background)"} />
       </g>
+
+      {/* Night cap, flopping to the left with a pompom. */}
+      {cap ? (
+        <g className={styles.cap}>
+          <path d="M11 40 Q12 18 -2 14 Q26 8 44 30 Z" fill="#8c9bff" stroke="var(--foreground)" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M11 40 Q26 30 44 30" fill="none" stroke="var(--foreground)" strokeWidth="2" />
+          <circle cx="-2" cy="14" r="4.5" fill="#fff" stroke="var(--foreground)" strokeWidth="2" />
+        </g>
+      ) : null}
     </svg>
   );
 }
 
-/** Small and flat at 0, a growing smile from 1 to 5, an open grin when delivered. */
-function mouth(level: number) {
+/** Small and flat at 0, a growing smile from 1 to 5, an open grin when delivered or cheering. */
+function mouth(level: number, eyes: string) {
+  if (eyes === "spiral") return "M40 65 Q42 63 44 65 Q46 67 48 65";
+  if (eyes === "closed") return "M42 65 Q44 66.5 46 65";
+  if (eyes === "happy") return "M38 63 Q44 71 50 63 Z";
   if (level <= 0) return "M41 65 H47";
-  if (level >= LEVELS) return "M38 63 Q44 71 50 63 Z";
   const curve = 1 + level * 0.8;
   return `M40 64 Q44 ${64 + curve} 48 64`;
 }

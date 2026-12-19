@@ -1,8 +1,9 @@
-import { Mail, Phone } from "iconoir-react";
+import { Phone } from "iconoir-react";
 import { buttonVariants } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons";
 import { contact, links, phoneDigits, whatsappUrl } from "@/content/profile";
 import { cn } from "@/lib/utils";
+import { PacketMailButton } from "@/components/packet/mail-button";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -59,9 +60,7 @@ export function ContactBlock() {
             <Phone /> Call
           </a>
         ) : null}
-        <a href={`mailto:${contact.email}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}>
-          <Mail /> Send an email
-        </a>
+        <PacketMailButton email={contact.email} />
       </div>
     </div>
   );
