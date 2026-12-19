@@ -76,8 +76,6 @@ export function Packet() {
   const [mood, setMood] = useState<Mood>("normal");
   const [stamps, setStamps] = useState<string[]>([]);
   const [say, setSay] = useState<Say | null>(null);
-  /** Desktop hover: Packet looks shocked while the mouse is on it. */
-  const [shocked, setShocked] = useState(false);
 
   const dockRef = useRef<HTMLElement>(null);
   const swingRef = useRef<HTMLDivElement>(null);
@@ -423,7 +421,7 @@ export function Packet() {
     ? "Hello delivered to Dhruv. Tap to wave again."
     : `Say hello to Dhruv: ${level} of ${LEVELS}`;
   const eyes: PacketEyes =
-    mood === "dizzy" ? "spiral" : mood === "sleep" ? "closed" : shocked ? "shocked" : mood === "happy" ? "happy" : "auto";
+    mood === "dizzy" ? "spiral" : mood === "sleep" ? "closed" : mood === "happy" ? "happy" : "auto";
 
   if (!shown) return null;
 
@@ -437,12 +435,6 @@ export function Packet() {
           <button
             type="button"
             onClick={tap}
-            onPointerEnter={(e) => {
-              if (e.pointerType !== "mouse") return;
-              setShocked(true);
-              play([{ transform: "none" }, { transform: "translateY(-6px) scale(1.04)", offset: 0.4 }, { transform: "none" }], 260);
-            }}
-            onPointerLeave={() => setShocked(false)}
             aria-label={label}
             className="relative grid size-14 cursor-pointer place-items-center rounded-lg outline-offset-2 select-none [-webkit-tap-highlight-color:transparent] min-[1360px]:size-[4.5rem]"
           >
