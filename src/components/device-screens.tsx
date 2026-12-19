@@ -7,15 +7,11 @@ import type { ProjectTile } from "@/content/projects";
 // Sizes inside the frames use cqw (percent of the frame width), so the drawing scales as one picture.
 
 export function ProjectScreenArt({ screen, shot }: Pick<ProjectTile, "screen" | "shot">) {
-  if (shot) {
-    // Same flat outline as the drawn phones; the frame takes the screenshot's own shape.
+  if (shot && (screen === "website" || screen === "test-run")) {
     return (
-      <div
-        className="h-[84%] overflow-hidden rounded-[13%/6.5%] border-2 border-control bg-background"
-        style={{ aspectRatio: `${shot.src.width} / ${shot.src.height}` }}
-      >
-        <Image src={shot.src} alt={shot.alt} placeholder="blur" sizes="(min-width: 640px) 200px, 160px" className="size-full object-cover" />
-      </div>
+      <BrowserFrame url={screen === "website" ? "shreeumiyatimbers.com" : "validation report"}>
+        <Image src={shot.src} alt={shot.alt} placeholder="blur" sizes="(min-width: 640px) 360px, 300px" className="min-h-0 w-full flex-1 object-cover object-top" />
+      </BrowserFrame>
     );
   }
   switch (screen) {

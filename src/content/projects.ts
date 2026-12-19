@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import postappPrivateChat from "@/assets/screens/postapp-private-chat.png";
+import shreeUmiyaHome from "@/assets/screens/shree-umiya-home.jpg";
 
 // Case studies from ABOUT-ME §5. Employer work: describe it, never link to or show its code.
 
@@ -36,7 +36,7 @@ export type ProjectTile = {
   chips: string[];
   /** Drawn screen, used when there is no real screenshot. */
   screen: ProjectScreen;
-  /** Real screenshot (only what is already public). Shown inside the same flat phone frame. */
+  /** Real screenshot (only what is already public). Shown inside the same frame as the drawing. */
   shot?: { src: StaticImageData; alt: string };
 };
 
@@ -62,9 +62,7 @@ export const projects: Project[] = [
     links: [{ label: "PostApp on Google Play", href: "https://play.google.com/store/apps/details?id=com.postappavandroid" }],
     codeNote: "Private (employer). The work is described here; the code is not shown.",
     featured: true,
-    tile: { title: "End-to-end encrypted chat", outcome: "Message delay: 2–3 s → under 1 s", chips: ["Android", "AES-GCM"], screen: "chat",
-      // Cut from PostApp's public Google Play listing image, straightened.
-      shot: { src: postappPrivateChat, alt: "PostApp private chat screen with read receipts and a shared photo" } },
+    tile: { title: "End-to-end encrypted chat", outcome: "Message delay: 2–3 s → under 1 s", chips: ["Android", "AES-GCM"], screen: "chat" },
   },
   {
     slug: "native-swift-ios",
@@ -117,7 +115,8 @@ export const projects: Project[] = [
     // The CV's repo link is 404. Do not link it until it is public.
     codeNote: "Paid client project. The live site is public; the repository is not.",
     featured: true,
-    tile: { title: "Shree Umiya Timbers", outcome: "9–10 regular clients came through the site (client-reported)", chips: ["Next.js", "SEO"], screen: "website" },
+    tile: { title: "Shree Umiya Timbers", outcome: "9–10 regular clients came through the site (client-reported)", chips: ["Next.js", "SEO"], screen: "website",
+      shot: { src: shreeUmiyaHome, alt: "Shree Umiya Timbers home page: stacked wooden pallets under the headline Premium Wooden Packaging Solutions" } },
   },
   {
     slug: "oq-pq-validation",
