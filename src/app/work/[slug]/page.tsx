@@ -110,7 +110,9 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
             <Block label="What I did">
               <ul className="grid list-disc gap-3 pl-5 marker:text-muted-foreground">
                 {project.actions.map((a) => (
-                  <li key={a}>{a}</li>
+                  <li key={a}>
+                    <Rich text={a} />
+                  </li>
                 ))}
               </ul>
             </Block>
@@ -135,7 +137,9 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
             <Block label="What I did">
               <ul className="grid list-disc gap-3 pl-5 marker:text-muted-foreground">
                 {project.actions.map((a) => (
-                  <li key={a}>{a}</li>
+                  <li key={a}>
+                    <Rich text={a} />
+                  </li>
                 ))}
               </ul>
             </Block>
@@ -224,5 +228,18 @@ function ProjectFacts({ project, className }: { project: Project; className: str
               <p className="text-muted-foreground">{project.codeNote}</p>
             </div>
     </aside>
+  );
+}
+
+/** Text with **double stars** around the words that matter: those are set in bold, to skim. */
+function Rich({ text }: { text: string }) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-foreground">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
   );
 }

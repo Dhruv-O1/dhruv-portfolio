@@ -124,13 +124,6 @@
   to { transform: rotate(var(--r)) scale(1); opacity: 1; }
 }
 
-.cap {
-  animation: cap-on 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-@keyframes cap-on {
-  from { transform: translateY(-14px); opacity: 0; }
-}
-
 /* Dock: top-right on small screens. From 1360 px it rides the right margin, at --py (set from scroll),
    and glides when that changes. */
 .dock {
@@ -264,7 +257,7 @@ button.bubble {
   .swingIn { animation: fade-in 200ms ease-out both; }
   .face, .pupils, .lean, .dock { transition: none; }
   .lean { transform: none; }
-  .lookAround, .spiral, .dizzy, .zz span, .stamp, .cap, .bubble { animation: none; }
+  .lookAround, .spiral, .dizzy, .zz span, .stamp, .bubble { animation: none; }
   .zz span { opacity: 1; }
   .mailFly { animation: fade-out 150ms ease-out both; }
 }

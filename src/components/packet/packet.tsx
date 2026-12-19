@@ -11,12 +11,11 @@ import styles from "./packet.module.css";
 // Packet: tap to say hello to Dhruv. Each tap fills it, plays a note and adds to a count
 // shared by every visitor. After 6 taps it is delivered. Around that, it plays along with the
 // scroll: it rides down the margin, leans as the page moves, follows the cursor with its eyes,
-// collects a stamp per section, cheers at each win, gets dizzy, falls asleep, and wears a night
-// cap late at night. See DESIGN.md ("Packet").
+// collects a stamp per section, cheers at each win when its card sits in the middle of the
+// screen, gets dizzy, and falls asleep. See DESIGN.md ("Packet").
 
 const LEVEL_KEY = "packet:level";
 const STAMP_KEY = "packet:stamps";
-const NIGHT_KEY = "packet:night-said";
 const FLUSH_MS = 600;
 /** Packet stays hidden until the visitor scrolls this far, then swings in. */
 const SHOW_AFTER_PX = 160;
@@ -76,8 +75,9 @@ export function Packet() {
   const [shown, setShown] = useState(false);
   const [mood, setMood] = useState<Mood>("normal");
   const [stamps, setStamps] = useState<string[]>([]);
-  const [cap, setCap] = useState(false);
   const [say, setSay] = useState<Say | null>(null);
+  /** Desktop hover: Packet looks shocked while the mouse is on it. */
+  const [shocked, setShocked] = useState(false);
 
   const dockRef = useRef<HTMLElement>(null);
   const swingRef = useRef<HTMLDivElement>(null);
@@ -90,6 +90,7 @@ export function Packet() {
   const sayRef = useRef<Say | null>(null);
   const queue = useRef<Say[]>([]);
   const winEl = useRef<Element | null>(null);
+  const cheered = useRef(new Set<Element>());
 
   // ---------- small helpers ----------
 
@@ -114,7 +115,7 @@ export function Packet() {
   const speak = useCallback((s: Say) => {
     const now = sayRef.current;
     if (now && now.prio > s.prio) {
-      if (s.kind !== "hover") queue.current.push(s);
+      queue.current.push(s);
       return;
     }
     sayRef.current = s;
@@ -144,6 +145,22 @@ export function Packet() {
     dock.style.setProperty("--py", `${Math.round(y)}px`);
   }, []);
 
+  /** Wins: when a win's card has its centre in the middle of the screen (where the reader is
+      looking), glide to it, cheer, and say it. Once per page view. */
+  const checkWins = useCallback(() => {
+    const vh = window.innerHeight;
+    document.querySelectorAll<HTMLElement>("[data-win]").forEach((el) => {
+      if (cheered.current.has(el) || !el.dataset.win) return;
+      const r = el.getBoundingClientRect();
+      const centre = r.top + r.height / 2;
+      if (centre < vh * 0.4 || centre > vh * 0.6) return;
+      cheered.current.add(el);
+      const wasIdle = !sayRef.current || sayRef.current.prio < 2;
+      speak({ kind: "win", text: el.dataset.win, el, ms: 2800, prio: 2 });
+      if (wasIdle) cheer();
+    });
+  }, [speak, cheer]);
+
   // ---------- load and show ----------
 
   useEffect(() => {
@@ -151,7 +168,6 @@ export function Packet() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser storage and clock only exist on the client
     if (saved > 0) setLevel(Math.min(saved, LEVELS));
     setStamps(readStamps());
-    setCap(isNight());
     fetch("/api/packet")
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { count?: number } | null) => {
@@ -193,17 +209,6 @@ export function Packet() {
     }, say.ms);
     return () => clearTimeout(id);
   }, [say, place, cheer]);
-
-  // Late at night: say so once per visit.
-  useEffect(() => {
-    if (!shown || !cap) return;
-    try {
-      if (sessionStorage.getItem(NIGHT_KEY)) return;
-      sessionStorage.setItem(NIGHT_KEY, "1");
-    } catch {}
-    const id = setTimeout(() => speak({ kind: "note", text: "Up late? Me too.", ms: 2600, prio: 1 }), 1400);
-    return () => clearTimeout(id);
-  }, [shown, cap, speak]);
 
   // ---------- eyes, lean, dizzy, ride, bottom, sleep ----------
 
@@ -290,6 +295,7 @@ export function Packet() {
       if (bottom && !atBottom) speak({ kind: "note", text: "Ride back to the top?", action: "top", ms: 6000, prio: 1 });
       atBottom = bottom;
 
+      checkWins();
       place();
     };
 
@@ -311,7 +317,7 @@ export function Packet() {
       clearTimeout(idleTimer);
       cancelAnimationFrame(frame);
     };
-  }, [shown, place, play, setMoodNow, speak]);
+  }, [shown, place, play, setMoodNow, speak, checkWins]);
 
   // ---------- stamps, wins and tiles on the current page ----------
 
@@ -348,40 +354,13 @@ export function Packet() {
       if (el) stampObs.observe(el);
     }
 
-    // Wins: when one reaches the middle of the screen, glide to it, cheer, and say it.
-    const cheered = new Set<Element>();
-    const winObs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting || cheered.has(e.target)) continue;
-          cheered.add(e.target);
-          const text = (e.target as HTMLElement).dataset.win;
-          if (!text) continue;
-          const wasIdle = !sayRef.current || sayRef.current.prio < 2;
-          speak({ kind: "win", text, el: e.target, ms: 2800, prio: 2 });
-          if (wasIdle) cheer();
-        }
-      },
-      // A wide middle band, so a quick scroll step cannot jump over a short line.
-      { rootMargin: "-28% 0px -32% 0px" },
-    );
-    document.querySelectorAll("[data-win]").forEach((el) => winObs.observe(el));
-
-    // Hover a project tile: Packet notices it.
-    const onOver = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const tile = (e.target as Element).closest?.("[data-packet-say]") as HTMLElement | null;
-      if (!tile || tile.contains(e.relatedTarget as Node)) return;
-      speak({ kind: "hover", text: `Ooh, ${tile.dataset.packetSay}!`, ms: 1600, prio: 0 });
-    };
-    document.addEventListener("pointerover", onOver);
-
+    // Wins: a new page gets a fresh list of cheered wins, and is checked right away.
+    cheered.current = new Set();
+    checkWins();
     return () => {
       stampObs.disconnect();
-      winObs.disconnect();
-      document.removeEventListener("pointerover", onOver);
     };
-  }, [shown, pathname, speak, cheer, play]);
+  }, [shown, pathname, speak, cheer, play, checkWins]);
 
   // ---------- taps ----------
 
@@ -443,7 +422,8 @@ export function Packet() {
   const label = delivered
     ? "Hello delivered to Dhruv. Tap to wave again."
     : `Say hello to Dhruv: ${level} of ${LEVELS}`;
-  const eyes: PacketEyes = mood === "dizzy" ? "spiral" : mood === "sleep" ? "closed" : mood === "happy" ? "happy" : "auto";
+  const eyes: PacketEyes =
+    mood === "dizzy" ? "spiral" : mood === "sleep" ? "closed" : shocked ? "shocked" : mood === "happy" ? "happy" : "auto";
 
   if (!shown) return null;
 
@@ -457,11 +437,17 @@ export function Packet() {
           <button
             type="button"
             onClick={tap}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== "mouse") return;
+              setShocked(true);
+              play([{ transform: "none" }, { transform: "translateY(-6px) scale(1.04)", offset: 0.4 }, { transform: "none" }], 260);
+            }}
+            onPointerLeave={() => setShocked(false)}
             aria-label={label}
             className="relative grid size-14 cursor-pointer place-items-center rounded-lg outline-offset-2 select-none [-webkit-tap-highlight-color:transparent] min-[1360px]:size-[4.5rem]"
           >
             <span ref={artRef} className="block w-full">
-              <PacketArt level={level} eyes={eyes} cap={cap} stamps={stamps.length} id="packet-float" />
+              <PacketArt level={level} eyes={eyes} stamps={stamps.length} id="packet-float" />
             </span>
             {mood === "sleep" ? (
               <span className={styles.zz} aria-hidden="true">

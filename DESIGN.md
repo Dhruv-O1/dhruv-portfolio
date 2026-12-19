@@ -62,17 +62,17 @@ Packet is a sealed message with a face. It is the one thing a visitor plays with
 - **Reduced motion:** no squish, blink, fold or burst; the fill, face and sound still change.
 - **Across the scroll:**
   - **Rides the margin:** on wide screens Packet moves down the right margin with the page (a progress marker) and leans like a hanging sign while the page moves.
-  - **Wins:** any element with `data-win="..."` (tile outcomes, project metrics) makes Packet glide level with it, cheer and show the text in a bubble labelled "Win". Each win once per page view; several queue.
+  - **Wins:** any element with `data-win="..."` (a whole project tile, a project metric) makes Packet glide level with it, cheer and show the text in a bubble labelled "Win", when most of it sits in the middle of the screen. Each win once per page view; several queue.
   - **Eyes:** the face follows the cursor (CSS vars `--lx`/`--ly`, no re-render); on touch screens it looks the way the page scrolls.
   - **Stamps:** one stamp per home section (Work, Experience, Skills, About), kept for the visit (sessionStorage). All 4 → bubble "Say hi to Dhruv?" that scrolls to Contact.
-  - **Tiles:** hovering an element with `data-packet-say` shows "Ooh, <title>!".
+  - **Hover (desktop):** shocked: wide round eyes, a small "o" mouth and a little jump.
   - **Moods:** dizzy (spiral eyes, wobble) after a fast flick; asleep (closed eyes, z's) after 20 s without input, 12 s at night; wakes with a stretch.
-  - **Night cap:** 9 pm–6 am on the visitor's clock, with "Up late? Me too." once per visit.
   - **Secret message:** at delivery, a bubble decrypts letter by letter: "Thanks for the hello. I read every one. Dhruv".
   - **Bottom:** near the page end, a bubble offers "Ride back to the top?".
   - **Contact:** the "Email me" button is Packet: it seals, flies off, then the email app opens (a real mailto link underneath).
   - **404:** a lost Packet with a map, looking left and right.
-- **Bubble priority:** secret > win and stamp > notes > hover. A lower one waits; hover bubbles are dropped.
+- **Bubble priority:** secret > win and stamp > notes. A lower one waits.
+- **Removed (Dhruv, Dec 2026):** the night cap (did not look good) and the hover "Ooh, <title>!" bubble (pulled the eye away from the card).
 - **May appear later:** favicon.
 
 ## Project story panels

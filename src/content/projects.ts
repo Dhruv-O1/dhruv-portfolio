@@ -16,6 +16,7 @@ export type Project = {
   status?: string;
   stack: string[];
   problem?: string;
+  /** "What I did" lines. Wrap the most important words in **double stars** to set them in bold. */
   actions: string[];
   result?: string;
   /** Key numbers for the detail page. Only numbers from ABOUT-ME §7. */
@@ -52,10 +53,10 @@ export const projects: Project[] = [
     problem:
       "Messages were encrypted separately for each device with RSA, which made group chat impractical.",
     actions: [
-      "Switched the app to hybrid encryption: each conversation gets its own AES-GCM key, which is shared with each member encrypted under their RSA public key.",
-      "Kept private keys in the Android Keystore, so the server and FCM only ever carry encrypted data.",
-      "Sent messages over a WebSocket while the app is open and over FCM when it is in the background or closed.",
-      "Dropped duplicates by message ID in SQLite; on reconnect, the app catches up from the last message ID it has.",
+      "Switched the app to **hybrid encryption**: each conversation gets **its own AES-GCM key**, which is shared with each member encrypted under their RSA public key.",
+      "Kept private keys in the **Android Keystore**, so the server and FCM **only ever carry encrypted data**.",
+      "Sent messages over a **WebSocket** while the app is open and over **FCM** when it is in the background or closed.",
+      "**Dropped duplicates by message ID** in SQLite; on reconnect, the app catches up from the last message ID it has.",
     ],
     result: "Group chat became possible. Message delay went down from 2–3 seconds to under 1 second.",
     metrics: [{ value: "2–3 s → <1 s", label: "message delay" }],
@@ -73,10 +74,10 @@ export const projects: Project[] = [
     kind: "Employer",
     stack: ["React Native", "Swift", "Xcode", "iOS capabilities", "App Store Connect", "Google Play Console"],
     actions: [
-      "Built native Swift modules for Picture-in-Picture and Bluetooth, and contributed to the video-call module.",
-      "Got both apps running on iOS for the first time; they had been Android-only.",
-      "Fixed a camera freeze during PiP video calls by turning on the iOS capability that lets video-calling apps keep using the camera while multitasking.",
-      "Own the release process for both apps: build, sign and publish to the App Store and Google Play.",
+      "Built **native Swift modules** for **Picture-in-Picture and Bluetooth**, and contributed to the video-call module.",
+      "Got **both apps running on iOS for the first time**; they had been Android-only.",
+      "Fixed a **camera freeze during PiP video calls** by turning on the iOS capability that lets video-calling apps keep using the camera while multitasking.",
+      "Own the **release process** for both apps: build, sign and publish to the App Store and Google Play.",
     ],
     metrics: [{ value: "2 apps", label: "brought from Android-only to iOS" }],
     links: [
@@ -99,11 +100,11 @@ export const projects: Project[] = [
     kind: "Client",
     stack: ["Next.js App Router", "ShadCN UI", "Resend API", "Vercel"],
     actions: [
-      "Built the whole Next.js app: inquiry, product and contact flows, from development to production.",
-      "Made the component library and design-system decisions for reusable UI.",
-      "Built inquiry handling with Next.js API routes and Resend email.",
-      "Set up the custom domain and DNS, and deployed on Vercel.",
-      "Optimized SEO, metadata and Core Web Vitals; set up the Google Business Profile and a blog section.",
+      "Built the **whole Next.js app**: inquiry, product and contact flows, from development to production.",
+      "Made the **component library and design-system** decisions for reusable UI.",
+      "Built inquiry handling with **Next.js API routes and Resend** email.",
+      "Set up the **custom domain and DNS**, and deployed on Vercel.",
+      "Optimized **SEO, metadata and Core Web Vitals**; set up the **Google Business Profile** and a blog section.",
     ],
     result:
       "Reported by the client: 3 regular wooden-pallet clients and 6–7 regular clients for a new construction-material product line came through the website.",
@@ -128,9 +129,9 @@ export const projects: Project[] = [
     stack: ["Playwright", "TypeScript", "React"],
     problem: "Validation was done by hand and outsourced.",
     actions: [
-      "Learned Playwright + TypeScript from scratch, owned the work end to end and built the whole test setup: unit, integration and E2E tests.",
-      "Tests run module by module, from login through signing and approval, capturing screenshots and the audit trail.",
-      "A naming scheme lets the DOCX/PDF validation reports generate themselves.",
+      "Learned **Playwright + TypeScript from scratch**, owned the work end to end and built the **whole test setup**: unit, integration and E2E tests.",
+      "Tests run module by module, **from login through signing and approval**, capturing screenshots and **the audit trail**.",
+      "A naming scheme lets the **DOCX/PDF validation reports generate themselves**.",
       "Also helped build the platform's React web panel.",
     ],
     result: "Replaced the manual, outsourced validation process.",
@@ -148,8 +149,8 @@ export const projects: Project[] = [
     kind: "Employer",
     stack: ["React Native", "React.memo", "useCallback", "Refs"],
     actions: [
-      "Split an 11,000-line chat screen into 13–14 focused components (about 3,000 lines).",
-      "Used React.memo, useCallback and a text input backed by a ref, so typing no longer re-renders the message list.",
+      "Split an **11,000-line chat screen** into **13–14 focused components** (about 3,000 lines).",
+      "Used **React.memo, useCallback** and a text input backed by a ref, so **typing no longer re-renders the message list**.",
       "Checked the result with render logs.",
     ],
     metrics: [{ value: "11,000 → ~3,000", label: "lines, in 13–14 components" }],
@@ -165,8 +166,8 @@ export const projects: Project[] = [
     stack: ["React Native", "Gradle", "Android NDK", "Kotlin", "Firebase"],
     problem: "Google Play now requires 16 KB memory-page support for apps on Android 15+.",
     actions: [
-      "Updated Gradle, the NDK and compileSdk.",
-      "Fixed the native libraries that broke: Firebase, maps, and a Kotlin video-calling module.",
+      "Updated **Gradle, the NDK and compileSdk**.",
+      "Fixed the native libraries that broke: **Firebase, maps, and a Kotlin video-calling module**.",
     ],
     metrics: [{ value: "4–5 apps", label: "upgraded from 0.74 to 0.78" }],
     codeNote: "Private (employer).",
@@ -181,10 +182,10 @@ export const projects: Project[] = [
     status: "Beta",
     stack: ["Qdrant", "OpenAI embeddings", "LLM tool-calling agent", "SQL"],
     actions: [
-      "Used a Qdrant vector database with OpenAI embeddings for retrieval.",
-      "Connected an agent to the site's SQL database through tools.",
+      "Used a **Qdrant vector database** with **OpenAI embeddings** for retrieval.",
+      "Connected an agent to the site's **SQL database through tools**.",
       "Made the LLM provider for answers switchable.",
-      "Added safeguards against prompt injection, using extra context.",
+      "Added safeguards against **prompt injection**, using extra context.",
     ],
     codeNote: "Private (employer). This project is in beta.",
   },
@@ -198,7 +199,7 @@ export const projects: Project[] = [
     kind: "Freelance",
     stack: ["Core Web Vitals", "Structured data", "Crawlability", "Indexability"],
     actions: [
-      "Audited a live site for Core Web Vitals, structured data and crawlability/indexability.",
+      "Audited a live site for **Core Web Vitals, structured data and crawlability/indexability**.",
       "Gave the owner a prioritized list of fixes.",
     ],
     metrics: [{ value: "10+", label: "restaurant locations" }],
@@ -213,8 +214,8 @@ export const projects: Project[] = [
     kind: "Personal",
     stack: ["Kotlin", "Jetpack Compose", "Material 3", "Coroutines / StateFlow", "MapLibre", "OpenFreeMap", "DataStore"],
     actions: [
-      "Reports a chosen location through Android's official mock-location APIs: hold a fixed point, or travel a route at a set speed.",
-      "Works out the position along the route from elapsed time on the great-circle path, and pushes it to both LocationManager test providers and the Fused Location client.",
+      "Reports a chosen location through Android's **official mock-location APIs**: hold a fixed point, or **travel a route at a set speed**.",
+      "Works out the position along the route from elapsed time on the **great-circle path**, and pushes it to both LocationManager test providers and the Fused Location client.",
       "Runs as a location foreground service with a Stop notification; a setup checklist jumps straight to any missing settings.",
     ],
     codeNote: "Not public yet.",
@@ -228,9 +229,9 @@ export const projects: Project[] = [
     kind: "Personal",
     stack: ["Python", "python-telegram-bot", "SQLite", "Google Gemini", "Groq", "Termux"],
     actions: [
-      "Turns Striver's A2Z DSA sheet into one problem a day, with reminders, a 25-minute timer, streaks, re-planning around off-days, and a weekly summary to an accountability partner.",
-      "Sends plain-text messages through an AI router (Google Gemini with Groq fallback, a daily limit, logging), which suggests an action the user confirms with a button.",
-      "Runs on an Android phone in Termux (Termux:Boot), using long polling. SQLite with numbered migrations; unittest per module.",
+      "Turns Striver's A2Z DSA sheet into **one problem a day**, with reminders, a 25-minute timer, streaks, re-planning around off-days, and a weekly summary to an accountability partner.",
+      "Sends plain-text messages through an **AI router** (Google Gemini with Groq fallback, a daily limit, logging), which suggests an action **the user confirms** with a button.",
+      "Runs on an **Android phone in Termux** (Termux:Boot), using long polling. SQLite with numbered migrations; unittest per module.",
     ],
     codeNote: "Not public yet.",
   },

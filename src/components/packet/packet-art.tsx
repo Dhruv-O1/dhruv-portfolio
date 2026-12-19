@@ -11,7 +11,7 @@ import styles from "./packet.module.css";
 
 export const LEVELS = 6;
 
-export type PacketEyes = "auto" | "happy" | "closed" | "spiral";
+export type PacketEyes = "auto" | "happy" | "closed" | "spiral" | "shocked";
 
 const BLUSH = "#ff8fa3";
 /** Stamp colours, in the order the sections are visited. */
@@ -26,8 +26,6 @@ const STAMP_SPOTS = [
 type Props = {
   level: number;
   eyes?: PacketEyes;
-  /** Night cap, worn at the visitor's night time. */
-  cap?: boolean;
   /** Section stamps collected (0–4). */
   stamps?: number;
   /** 404 page: the face looks left and right on its own. */
@@ -36,7 +34,7 @@ type Props = {
   id?: string;
 };
 
-export function PacketArt({ level, eyes = "auto", cap = false, stamps = 0, lookAround = false, id = "packet" }: Props) {
+export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false, id = "packet" }: Props) {
   const delivered = level >= LEVELS;
   const ink = level > 0 ? "var(--foreground)" : "var(--control)";
   const shownEyes = eyes === "auto" ? (delivered ? "happy" : "dot") : eyes;
@@ -112,6 +110,13 @@ export function PacketArt({ level, eyes = "auto", cap = false, stamps = 0, lookA
               <path d="M27 56 Q32 59.5 37 56" />
               <path d="M51 56 Q56 59.5 61 56" />
             </g>
+          ) : shownEyes === "shocked" ? (
+            <g>
+              <circle cx="32" cy="55" r="5.6" fill="var(--background)" stroke={ink} strokeWidth="2.2" />
+              <circle cx="56" cy="55" r="5.6" fill="var(--background)" stroke={ink} strokeWidth="2.2" />
+              <circle cx="32" cy="55" r="2.2" fill={ink} />
+              <circle cx="56" cy="55" r="2.2" fill={ink} />
+            </g>
           ) : shownEyes === "spiral" ? (
             <g fill="none" stroke={ink} strokeWidth="1.8" className={styles.spiral}>
               <circle cx="32" cy="56" r="4.6" />
@@ -131,7 +136,7 @@ export function PacketArt({ level, eyes = "auto", cap = false, stamps = 0, lookA
 
         <path
           d={mouth(level, shownEyes)}
-          fill={delivered && shownEyes === "happy" ? ink : "none"}
+          fill={(delivered && shownEyes === "happy") || shownEyes === "shocked" ? ink : "none"}
           stroke={ink}
           strokeWidth="2.4"
           strokeLinecap="round"
@@ -154,20 +159,13 @@ export function PacketArt({ level, eyes = "auto", cap = false, stamps = 0, lookA
         <circle cx="76" cy="28" r="1.6" fill={delivered ? "var(--highlight)" : "var(--background)"} />
       </g>
 
-      {/* Night cap, flopping to the left with a pompom. */}
-      {cap ? (
-        <g className={styles.cap}>
-          <path d="M11 40 Q12 18 -2 14 Q26 8 44 30 Z" fill="#8c9bff" stroke="var(--foreground)" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M11 40 Q26 30 44 30" fill="none" stroke="var(--foreground)" strokeWidth="2" />
-          <circle cx="-2" cy="14" r="4.5" fill="#fff" stroke="var(--foreground)" strokeWidth="2" />
-        </g>
-      ) : null}
     </svg>
   );
 }
 
 /** Small and flat at 0, a growing smile from 1 to 5, an open grin when delivered or cheering. */
 function mouth(level: number, eyes: string) {
+  if (eyes === "shocked") return "M44 62.5 a2.6 3.2 0 1 0 0.01 0 Z";
   if (eyes === "spiral") return "M40 65 Q42 63 44 65 Q46 67 48 65";
   if (eyes === "closed") return "M42 65 Q44 66.5 46 65";
   if (eyes === "happy") return "M38 63 Q44 71 50 63 Z";

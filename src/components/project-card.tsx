@@ -11,7 +11,7 @@ export function ProjectTile({ project }: { project: Project }) {
   const tile = project.tile;
   if (!tile) return null;
   return (
-    <article data-packet-say={tile.title} className="group relative flex flex-col rounded-xl bg-card p-3 shadow-tile outline-offset-4 transition-[translate,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-tile-hover has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article data-win={tile.outcome} className="group relative flex flex-col rounded-xl bg-card p-3 shadow-tile outline-offset-4 transition-[translate,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-tile-hover has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-muted">
         <ProjectScreenArt screen={tile.screen} shot={tile.shot} />
       </div>
@@ -28,9 +28,7 @@ export function ProjectTile({ project }: { project: Project }) {
           {/* A client project named after its client would repeat the title, so name the kind instead. */}
           {project.where === tile.title ? `${project.kind} project` : project.where}
         </p>
-        <p className="font-medium" data-win={tile.outcome}>
-          {tile.outcome}
-        </p>
+        <p className="font-medium">{tile.outcome}</p>
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Main tools">
           {tile.chips.map((c) => (
             <li key={c} className="rounded-sm border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground">

@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import styles from "./packet.module.css";
 
 export type Say = {
-  kind: "win" | "stamp" | "secret" | "hover" | "note";
+  kind: "win" | "stamp" | "secret" | "note";
   text: string;
   /** How long it stays, in ms. */
   ms: number;
-  /** Higher wins: a lower one waits in the queue (hover bubbles are dropped instead). */
+  /** Higher wins: a lower one waits in the queue. */
   prio: number;
   /** A tap on the bubble does this. */
   action?: "top" | "contact";
