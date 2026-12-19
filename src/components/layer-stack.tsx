@@ -3,7 +3,7 @@ import { LayerScene } from "./layer-scene";
 import styles from "./layer-stack.module.css";
 
 // The signature move (DESIGN.md): a phone in a video call with a Picture-in-Picture window.
-// Scrolling opens it into the layers that make that PiP work: the screen, the JavaScript that asks
+// Two seconds after it comes on screen, it opens into the layers that make that PiP work: the screen, the JavaScript that asks
 // for it, the bridge, and the Swift module that does it. Each layer links to the work that proves it.
 const layers = [
   { name: "UI", note: "Split an 11,000-line chat screen into 13–14 parts", slug: "chat-screen-refactor", className: styles.ui },
@@ -104,10 +104,6 @@ export function LayerStack() {
             })}
           </div>
         </div>
-
-        <p className={styles.hint} aria-hidden="true">
-          Scroll to open the app
-        </p>
 
         {/* Names beside the stack, each on a line to its slab. The list below carries the links for
             keyboard and screen readers, so these stay out of the tab order. */}

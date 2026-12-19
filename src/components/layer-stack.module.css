@@ -1,12 +1,14 @@
-/* Signature move: a phone in a video call that opens into its layers as the visitor scrolls.
-   layer-scene.tsx sets --p (0 = closed phone, 1 = open) from the scroll position and lines the
-   side labels up. Nothing moves on its own: motion only follows the scroll or a hover. */
+/* Signature move: a phone in a video call that opens into its layers.
+   layer-scene.tsx sets [data-open] 1 s after the phone is on screen; --p (0 = closed phone,
+   1 = open) then eases over 1 s, so it is open at 2 s. It plays once; no other motion. */
 
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .scene {
   --p: 0;
   --gap: 62px;
+  transition: --p 1000ms cubic-bezier(0.65, 0, 0.35, 1);
   --w: 160px;
   --h: 236px;
   --shift: -56px;
@@ -40,6 +42,7 @@
   /* Closed: 3px apart, so together they read as the phone's body. Open: a full gap apart,
      with the screen (i = 3) fixed and the others dropping below it. */
   --z: calc(var(--i) * 3px + (var(--i) - 3) * (var(--gap) - 3px) * var(--p));
+  --z-open: calc(var(--i) * 3px + (var(--i) - 3) * (var(--gap) - 3px));
 }
 
 .layer {
@@ -97,13 +100,14 @@
 .br { left: calc(100% - 7px); top: calc(100% - 7px); }
 .bl { left: 7px; top: calc(100% - 7px); }
 
-/* A still, invisible copy of each slab's plane; its anchor is the slab's right corner. */
+/* A still, invisible copy of each slab's plane where it ends up when open; its anchor is the
+   slab's right corner, so the labels can be placed before the opening starts. */
 .ghost {
   position: absolute;
   inset: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateZ(var(--z));
+  transform: translateZ(var(--z-open));
 }
 .anchor {
   position: absolute;
@@ -111,19 +115,6 @@
   top: calc(100% - 7px);
   width: 1px;
   height: 1px;
-}
-
-/* The one hint: why to scroll. Gone as soon as the phone starts to open. */
-.hint {
-  position: absolute;
-  top: 63%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  translate: var(--shift) 0;
-  font-size: 13px;
-  color: var(--muted-foreground);
-  opacity: calc(1 - var(--p) * 8);
 }
 
 /* Side labels: placed by layer-scene.tsx (--lx on the scene, --y and --reach on each).
@@ -148,6 +139,7 @@
   white-space: nowrap;
   transition: color 150ms;
 }
+.scene[data-open] { --p: 1; }
 .scene:not([data-open]) .label { pointer-events: none; }
 /* The leader line runs back to the slab's corner, ending in a dot. */
 .label::before {
@@ -190,7 +182,7 @@
 @media (prefers-reduced-motion: reduce) {
   .layer { transition: opacity 120ms linear; }
   .root:has([data-layer]:is(:hover, :focus-visible)) .layer { --lift: 0px; }
-  .hint { display: none; }
+  .scene { transition: none; }
 }
 
 @media (max-width: 639px) {

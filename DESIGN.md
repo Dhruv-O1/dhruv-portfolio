@@ -10,11 +10,11 @@ The tokens live in `src/app/globals.css`. The fonts are set in `src/app/layout.t
 - **Icons: Iconoir, regular, 1.5 px stroke.** 1.5 px matches the weight of body text. It is rare (Lucide is on 63% of AI-built pages). Brand logos (WhatsApp, GitHub) are inline SVG in `src/components/icons.tsx`.
 - **Projects: a tile with a real screen.** The screen takes 60–70% of the tile, then the title, one outcome line and 1–3 chips. Experience and writing stay as lists.
 - **Shadows: layered and tinted, one light source from above.** Only on things that can be clicked or that float (project tiles, the phone frame). In dark mode: a lighter surface and a top highlight, no shadow.
-- **Signature move: the phone that opens.** A phone in a video call with a PiP window (the work: native Swift PiP). Scrolling opens it into the layers that make that PiP work: UI → JavaScript (`PiPModule.start(call)`) → Bridge → Swift (`AVPictureInPictureController`). The native layer gets the accent.
-  - Driven by native scroll only (one `--p`, 0 → 1, over 160 px; no scroll-jacking). The screen stays put and the lower layers drop below it, so the open stack stays on screen.
+- **Signature move: the phone that opens.** A phone in a video call with a PiP window (the work: native Swift PiP). It opens by itself into the layers that make that PiP work: UI → JavaScript (`PiPModule.start(call)`) → Bridge → Swift (`AVPictureInPictureController`). The native layer gets the accent.
+  - Plays once: closed for 1 s after it comes on screen, then opens over 1 s (open at 2 s; Dhruv: no scroll-to-open). The screen stays put and the lower layers drop below it.
   - **Motion only when it explains something.** No idle float, looping dots, flashes or cursor tilt (tried Dec 2026, removed: decoration).
   - Names sit to the right on lines to each slab's corner, and appear once there is room. Hovering a name or a list line lifts its slab.
-  - Reduced motion: shown open, no scroll link.
+  - Reduced motion: shown open at once.
 - **Radius: 6 / 12 / 20 px.** 6 for inputs and chips, 12 for cards, 20 for large panels. Inner radius = outer radius − padding.
 - **Device frame: flat outline.** One style for every app screen. Phone corners about 12–13% of the screen width.
 - **Chips:** only filters, or 1–3 facts that differ per item. **Badges:** only exceptions. No pill above the headline.
