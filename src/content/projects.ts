@@ -122,7 +122,7 @@ export const projects: Project[] = [
     slug: "oq-pq-validation",
     title: "OQ/PQ validation automation for a regulated eSign platform",
     summary:
-      "Built a Playwright + TypeScript validation suite from scratch that replaced a manual, outsourced process for a platform used in India, the US and the UK.",
+      "Built a Playwright + TypeScript validation suite from scratch that replaced a manual, outsourced process for an international eSign platform.",
     where: "Soinsys LLP",
     kind: "Employer",
     stack: ["Playwright", "TypeScript", "React"],
@@ -134,7 +134,7 @@ export const projects: Project[] = [
       "Also helped build the platform's React web panel.",
     ],
     result: "Replaced the manual, outsourced validation process.",
-    metrics: [{ value: "3 countries", label: "where the platform is used" }],
+    metrics: [{ value: "International", label: "eSign platform it validates" }],
     codeNote: "Private (employer).",
     featured: true,
     tile: { title: "OQ/PQ validation automation", outcome: "Replaced a manual, outsourced process", chips: ["Playwright", "TypeScript"], screen: "test-run" },

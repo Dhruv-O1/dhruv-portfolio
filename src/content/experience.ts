@@ -17,7 +17,7 @@ export const experience: Role[] = [
     highlights: [
       "Owned the React Native Android client of an end-to-end encrypted chat app (PostApp, on Google Play)",
       "Native Swift modules (PiP, Bluetooth); brought two Android-only apps onto iOS; own both apps' store releases",
-      "Playwright + TypeScript OQ/PQ validation suite for an eSign platform used in India, the US and the UK",
+      "Playwright + TypeScript OQ/PQ validation suite for an international eSign platform",
       "Upgraded 4–5 production React Native apps from 0.74 to 0.78 (React 19) for Android 15's 16 KB page-size requirement",
       "Built a RAG chatbot (beta) for a company web panel",
     ],
