@@ -4,9 +4,8 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { cn } from "@/lib/utils";
 import s from "./stories.module.css";
 
-// The 4-second story panel on a project page. Scene 1 (how it works) plays once when the page
-// opens; scene 2 (the result) plays when the reader scrolls past "What I did" (the element with
-// data-story-next). Both can be replayed. Every fact here is from src/content/projects.ts;
+// The 4-second story panel at the top of a project page. Scene 1 (how it works) plays once when
+// the panel is on screen; scene 2 (the result) follows by itself. Both can be replayed. Every fact here is from src/content/projects.ts;
 // the Lighthouse numbers were measured on the live site (desktop, Dec 2026).
 
 type Scene = { name: string; caps: [string, string, string]; note?: string; body: ReactNode };
@@ -204,7 +203,6 @@ export function StoryPanel({ slug }: { slug: string }) {
   const [visible, setVisible] = useState(false);
   const figRef = useRef<HTMLElement>(null);
   const autoNext = useRef(false);
-  const startedAt = useRef(0);
 
   // Scene 1 starts when the panel is on screen, not on page load.
   useEffect(() => {
@@ -212,7 +210,6 @@ export function StoryPanel({ slug }: { slug: string }) {
     if (!fig) return;
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
-        startedAt.current = performance.now();
         setVisible(true);
         obs.disconnect();
       }
@@ -221,29 +218,17 @@ export function StoryPanel({ slug }: { slug: string }) {
     return () => obs.disconnect();
   }, []);
 
-  // Scene 2 plays once the reader gets past "What I did", but never cuts scene 1 short.
+  // Scene 2 (the result) follows scene 1 by itself, after a short pause. Once only;
+  // the buttons and Replay take over after that.
   useEffect(() => {
-    if (!visible) return;
-    const el = document.querySelector("[data-story-next]");
-    if (!el) return;
-    let wait: ReturnType<typeof setTimeout> | undefined;
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting || autoNext.current) return;
-        autoNext.current = true;
-        const left = Math.max(0, 4300 - (performance.now() - startedAt.current));
-        wait = setTimeout(() => {
-          setI(1);
-          setRun((r) => r + 1);
-        }, left);
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    obs.observe(el);
-    return () => {
-      obs.disconnect();
-      clearTimeout(wait);
-    };
+    if (!visible || autoNext.current) return;
+    const id = setTimeout(() => {
+      if (autoNext.current) return;
+      autoNext.current = true;
+      setI(1);
+      setRun((r) => r + 1);
+    }, 4900);
+    return () => clearTimeout(id);
   }, [visible]);
 
   if (!scenes) return null;

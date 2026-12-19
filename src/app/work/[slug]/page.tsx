@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "iconoir-react";
 import { Container, Eyebrow } from "@/components/container";
+import { cn } from "@/lib/utils";
 import { getProject, projects, type Project } from "@/content/projects";
 import { StoryPanel } from "@/components/stories/story-panel";
 import { STORY_SLUGS } from "@/components/stories/slugs";
@@ -64,7 +65,12 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
 
   return (
     <>
-        <header className="mt-10 max-w-4xl">
+        <header
+          className={
+            story ? "mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-14" : "mt-10 max-w-4xl"
+          }
+        >
+          <div>
           {/* Labelled facts instead of one line joined by separator symbols. */}
           <dl className="flex flex-wrap gap-x-10 gap-y-3 text-sm">
             <ProjectFact label="Type">{project.kind}</ProjectFact>
@@ -76,8 +82,18 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
               </ProjectFact>
             ) : null}
           </dl>
-          <h1 className="mt-8 font-heading text-4xl leading-[1.05] tracking-tight sm:text-6xl">{project.title}</h1>
+          <h1
+            className={cn(
+              "mt-8 font-heading text-4xl leading-[1.05] tracking-tight sm:text-6xl",
+              story && "lg:text-5xl xl:text-[3.5rem]",
+            )}
+          >
+            {project.title}
+          </h1>
           <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{project.summary}</p>
+          </div>
+          {/* The 4-second story sits in the first screen, where a quick look lands. */}
+          {story ? <StoryPanel slug={project.slug} /> : null}
         </header>
 
         {project.metrics?.length ? (
@@ -94,39 +110,6 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
           </dl>
         ) : null}
 
-        {story ? (
-          <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1fr)_24rem]">
-            <div className="lg:order-2">
-              <div className="lg:sticky lg:top-24">
-                <StoryPanel slug={project.slug} />
-              </div>
-            </div>
-          <div className="grid max-w-2xl content-start gap-12 text-lg leading-relaxed">
-            {project.problem ? (
-              <Block label="The problem">
-                <p>{project.problem}</p>
-              </Block>
-            ) : null}
-            <Block label="What I did">
-              <ul className="grid list-disc gap-3 pl-5 marker:text-muted-foreground">
-                {project.actions.map((a) => (
-                  <li key={a}>
-                    <Rich text={a} />
-                  </li>
-                ))}
-              </ul>
-            </Block>
-            {/* The story panel plays its result scene when this reaches the screen. */}
-            <div data-story-next aria-hidden="true" />
-            {project.result ? (
-              <Block label="Result">
-                <p className="font-heading text-2xl leading-snug">{project.result}</p>
-              </Block>
-            ) : null}
-                      <ProjectFacts project={project} className="grid gap-8 border-t border-border pt-10 text-sm sm:grid-cols-3" />
-          </div>
-          </div>
-        ) : (
           <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_18rem]">
           <div className="grid max-w-2xl content-start gap-12 text-lg leading-relaxed">
             {project.problem ? (
@@ -143,8 +126,6 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
                 ))}
               </ul>
             </Block>
-            {/* The story panel plays its result scene when this reaches the screen. */}
-            <div data-story-next aria-hidden="true" />
             {project.result ? (
               <Block label="Result">
                 <p className="font-heading text-2xl leading-snug">{project.result}</p>
@@ -154,7 +135,6 @@ async function ProjectBody({ params }: { params: PageProps<"/work/[slug]">["para
 
             <ProjectFacts project={project} className="grid content-start gap-8 text-sm" />
           </div>
-        )}
 
         <nav aria-label="More projects" className="mt-24 grid gap-6 border-t border-foreground pt-8 sm:grid-cols-2">
           {prev ? (

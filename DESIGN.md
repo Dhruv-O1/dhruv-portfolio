@@ -76,8 +76,8 @@ Packet is a sealed message with a face. It is the one thing a visitor plays with
 
 ## Project story panels
 
-- **What:** a 4-second story on the right of a project page (sticky on wide screens, above the text on phones). Three beats: before → what was done → after, each with a short caption under the stage.
-- **Two scenes:** scene 1 (how it works) starts when the panel is on screen; scene 2 (the result) starts when the reader reaches the end of "What I did" (`data-story-next`), never cutting scene 1 short. Buttons switch scenes; Replay plays again.
+- **What:** a 4-second story in the first screen of a project page: right of the title on wide screens, right after the summary on phones. Three beats: before → what was done → after, each with a short caption under the stage. (Moved up from a sticky side panel in Dec 2026: lower down, a quick look never reached it.)
+- **Two scenes:** scene 1 (how it works) starts when the panel is on screen; scene 2 (the result) follows by itself after a short pause. Buttons switch scenes; Replay plays again.
 - **Projects:** encrypted chat, native Swift modules, Shree Umiya Timbers, OQ/PQ validation (`src/components/stories/slugs.ts`). Others keep the plain layout.
 - **Truth rule:** only facts from `projects.ts`. Client-reported numbers say so. Lighthouse numbers were measured on the live site (desktop, Dec 2026): 96 performance, 100 accessibility, 100 SEO. No invented times or rankings.
 - **Reduced motion:** every scene shows its last frame at once.
