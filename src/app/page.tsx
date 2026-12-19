@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowDown } from "iconoir-react";
 import { Container, Eyebrow, Section } from "@/components/container";
 import { ContactBlock } from "@/components/contact-block";
+import { LayerStack } from "@/components/layer-stack";
 import { ProjectRow, ProjectTile } from "@/components/project-card";
 import { buttonVariants } from "@/components/ui/button";
 import { education, experience } from "@/content/experience";
@@ -49,22 +50,24 @@ function Hero() {
           <li>{profile.availability}</li>
         </ul>
 
-        <h1 className="max-w-5xl font-heading text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
-          I build React Native apps, down to the native Swift layer.
-        </h1>
-
-        <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-          <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            <span className="text-foreground">{profile.name}.</span> {profile.shortBio}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/#work" className={cn(buttonVariants({ size: "lg" }), "h-11 px-5")}>
-              View work <ArrowDown />
-            </Link>
-            <Link href="/#contact" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}>
-              Contact
-            </Link>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center">
+          <div>
+            <h1 className="font-heading text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-6xl">
+              I build React Native apps, down to the native Swift layer.
+            </h1>
+            <p className="mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              <span className="text-foreground">{profile.name}.</span> {profile.shortBio}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/#work" className={cn(buttonVariants({ size: "lg" }), "h-11 px-5")}>
+                View work <ArrowDown />
+              </Link>
+              <Link href="/#contact" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}>
+                Contact
+              </Link>
+            </div>
           </div>
+          <LayerStack />
         </div>
       </Container>
     </section>
