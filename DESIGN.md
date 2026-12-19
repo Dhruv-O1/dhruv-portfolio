@@ -52,7 +52,7 @@ The yellow fill on the white page is only 1.29:1. The button is found by its dar
 Packet is a sealed message with a face. It is the one thing a visitor plays with and remembers.
 
 - **Entrance:** hidden at first; after 160 px of scroll it swings in like a hanging sign. While still empty it swings a little every 6 s to invite a tap (no "tap me" text).
-- **Where:** fixed in the right margin on screens 1360 px and wider; a small card at bottom-left on smaller screens (the WhatsApp button is bottom-right).
+- **Where:** fixed in the right margin on screens 1360 px and wider; a small card at top-right on smaller screens, hanging just under the header.
 - **Tap:** each tap squishes it, raises the highlighter-yellow fill one step, sinks the letter a little, warms the blush and plays one note (a pentatonic step, higher each tap). The global count goes up by 1.
 - **Levels:** 0 = grey, flat mouth, letter out, lock open and tilted. 1–5 = ink outline, growing smile. 6 = delivered: flap folds shut, lock straightens and clicks shut, happy eyes, open grin, ink-bar burst, a rising chord. After 6, taps only wiggle and play a note; one visitor adds at most 6.
 - **Cute rules:** round squat body, big low face, eyes with a shine dot, pink blush (#ff8fa3). The lock is a charm on the corner, never on the face.

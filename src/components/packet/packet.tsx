@@ -126,7 +126,7 @@ export function Packet() {
   return (
     <aside
       aria-label="Packet, a small game: tap to say hello"
-      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 min-[1360px]:top-1/2 min-[1360px]:right-6 min-[1360px]:bottom-auto min-[1360px]:left-auto min-[1360px]:-translate-y-1/2"
+      className="fixed top-[4.5rem] right-3 z-30 min-[1360px]:top-1/2 min-[1360px]:right-6 min-[1360px]:-translate-y-1/2"
     >
       <div
         ref={swingRef}
