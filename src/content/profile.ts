@@ -46,12 +46,12 @@ export const profile = {
 /**
  * Contact details.
  * The owner decided (2026-12-13) to show the phone number and a WhatsApp button.
- * TODO: put the real number here, in E.164 form, e.g. "+9198XXXXXXXX".
- * While it is empty, the site shows a placeholder and no working phone link.
+ * Shown as written; links use the digits only (phoneDigits). If it is emptied, the site shows a
+ * placeholder and no working phone link.
  */
 export const contact = {
   email: "dhruvvaishnav5762@gmail.com",
-  phone: "",
+  phone: "+91 84015 99777",
   whatsappMessage: "Hi Dhruv, I saw your portfolio and would like to talk.",
 } as const;
 

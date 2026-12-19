@@ -61,12 +61,12 @@ const STORIES: Record<string, [Scene, Scene]> = {
   "native-swift-ios": [
     {
       name: "Down to Swift",
-      caps: ["Android only", "Native modules in Swift", "Live on iOS, with PiP"],
+      caps: ["The app asks for PiP", "Swift does the work", "PiP live on iOS"],
       body: (
         <div className={cn(s.stage, s.swiftA)}>
           <div className={cn(s.phone, s.and)} />
           <div className={cn(s.phone, s.ios)} />
-          <span className={cn(s.ab, s.chip, s.tag)}>Android</span>
+          <span className={cn(s.ab, s.chip, s.tag)}>React Native</span>
           <span className={cn(s.ab, s.chip, s.tagIos)}>iOS</span>
           <div className={cn(s.ab, s.shaft)}>
             <b>JS</b>

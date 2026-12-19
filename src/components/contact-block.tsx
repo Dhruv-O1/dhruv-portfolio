@@ -56,10 +56,12 @@ export function ContactBlock() {
           </a>
         ) : null}
         {hasPhone ? (
-          <a href={`tel:+${phoneDigits()}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}>
+          <a href={`tel:+${phoneDigits()}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5 pointer-fine:hidden")}>
             <Phone /> Call
           </a>
         ) : null}
+        {/* Call and Email open an app chooser on a computer, so they show only on touch screens.
+            On a computer the number and address above are there to read and copy. */}
         <PacketMailButton email={contact.email} />
       </div>
     </div>
