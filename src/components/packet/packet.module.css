@@ -57,11 +57,25 @@
   97% { transform: scaleY(0.1); }
 }
 
+/* Entrance: swings in from the top like a hanging sign, settling with a few shrinking swings. */
+.swingIn {
+  transform-origin: 50% -12px;
+  animation: swing-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes swing-in {
+  0% { opacity: 0; transform: translateY(-14px) rotate(-28deg); }
+  20% { opacity: 1; }
+  40% { transform: translateY(0) rotate(14deg); }
+  62% { transform: rotate(-8deg); }
+  80% { transform: rotate(4deg); }
+  100% { opacity: 1; transform: rotate(0); }
+}
+
 /* The tap squish and the wiggle run in packet.tsx with the Web Animations API, so they restart on every tap. */
 
 .burst {
   transform-box: view-box;
-  transform-origin: 40px 40px;
+  transform-origin: 44px 50px;
   animation: burst 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes burst {
@@ -72,4 +86,8 @@
 @media (prefers-reduced-motion: reduce) {
   .fill, .letter, .lock, .shackle { transition: none; }
   .eyes circle, .flap, .burst { animation: none; }
+  .swingIn { animation: fade-in 200ms ease-out both; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
 }
