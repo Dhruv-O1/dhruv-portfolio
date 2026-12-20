@@ -3,13 +3,13 @@
 import { useEffect, useRef } from "react";
 
 const NOISE = "#%&*@$ABCDEFGHJKXYZ0123456789";
-const SEEN_KEY = "header:cipher";
 
 /**
- * The name in the header. On the first page of a visit, random code characters settle into it
- * (about 0.8 s, like Packet's secret message), then it turns into the heading font.
+ * The name in the header. On every page load, random code characters settle into it
+ * (about 0.8 s, like Packet's secret message), then it turns into the heading font. The header
+ * stays mounted between pages, so moving around the site does not replay it; a reload does.
  * The real name is always in the page (for layout, search and screen readers); the scramble is
- * drawn on top of it, so nothing moves. Reduced motion and later pages: just the name.
+ * drawn on top of it, so nothing moves. Reduced motion: just the name.
  */
 export function NameCipher({ name }: { name: string }) {
   const real = useRef<HTMLSpanElement>(null);
@@ -19,11 +19,7 @@ export function NameCipher({ name }: { name: string }) {
     const r = real.current;
     const f = fx.current;
     if (!r || !f) return;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch {}
-    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const letters = [...name];
     const draw = (done: number) => {
@@ -42,10 +38,6 @@ export function NameCipher({ name }: { name: string }) {
         draw(done);
         if (done >= letters.length) {
           window.clearInterval(tick);
-          // Marked only once it has played, so a cut-short run (e.g. React's dev double run) still plays.
-          try {
-            sessionStorage.setItem(SEEN_KEY, "1");
-          } catch {}
           r.style.visibility = "";
           f.hidden = true;
         }
