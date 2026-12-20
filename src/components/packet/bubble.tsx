@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUp } from "iconoir-react";
 import styles from "./packet.module.css";
 
 export type Say = {
@@ -28,7 +29,13 @@ export function Bubble({ say, onAction }: { say: Say; onAction: (a: NonNullable<
     const action = say.action;
     return (
       <button type="button" className={styles.bubble} onClick={() => onAction(action)}>
-        {body} <span aria-hidden="true">{action === "top" ? "↑" : "↓"}</span>
+        {body}{" "}
+        {/* Iconoir, like every other arrow on the site. */}
+        {action === "top" ? (
+          <ArrowUp aria-hidden="true" className="inline size-[1.1em] -translate-y-px align-middle" strokeWidth={2} />
+        ) : (
+          <ArrowDown aria-hidden="true" className="inline size-[1.1em] -translate-y-px align-middle" strokeWidth={2} />
+        )}
       </button>
     );
   }
