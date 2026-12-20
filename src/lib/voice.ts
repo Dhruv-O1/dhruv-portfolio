@@ -30,13 +30,19 @@ function pickVoice() {
   );
 }
 
+/** Sentences with the "sudo hire dhruv" command are shown, never read out. */
+const withoutSudo = (text: string) =>
+  (text.match(/[^.!?]+[.!?]*/g) ?? [text])
+    .filter((s) => !/sudo/i.test(s))
+    .join("")
+    .trim() || "The command is on your screen.";
+
 /** Words that read badly aloud, written the way they should sound. */
 const spoken = (text: string) =>
-  text
+  withoutSudo(text)
     .replace(/`/g, "the backtick key")
     .replace(/Ctrl\+U/g, "control U")
     .replace(/dhruv\.help\(\)/g, "dhruv dot help")
-    .replace(/sudo/g, "sue doo")
     .replace(/UDP/g, "U D P")
     .replace(/[…]/g, "...");
 
