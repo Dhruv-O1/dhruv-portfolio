@@ -75,6 +75,7 @@ Packet is a sealed message with a face. It is the one thing a visitor plays with
   - **Contact:** the "Email me" button is Packet: it seals, flies off, then the email app opens (a real mailto link underneath).
   - **404:** a lost Packet with a map, looking left and right.
 - **Bubble priority:** secret > win and stamp > notes. A lower one waits.
+- **Bubble look:** frosted glass (70% page colour in the desktop margin, 86% on small screens where it sits over text; 16 px blur; faint border, soft two-part shadow), dark text, "Win" label in the link colour, no tail. Picked by Dhruv (Dec 2026) over the dark ink box, a light card, a highlighter box and a comic outline. Solid card colour where blur is not supported.
 - **Removed (Dhruv, Dec 2026):** the night cap (did not look good) and the hover "Ooh, <title>!" bubble (pulled the eye away from the card), and the shocked face on hover (did not look good).
 - **May appear later:** favicon.
 
