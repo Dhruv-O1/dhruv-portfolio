@@ -66,7 +66,7 @@ function Hero() {
           <li>{profile.location}</li>
           <li className="relative">
             {profile.locationNote}
-            <NotePune className="top-4 left-[60%]" />
+            <NotePune className="top-5 -left-1" />
           </li>
           <li>{profile.availability}</li>
         </ul>
@@ -90,7 +90,7 @@ function Hero() {
           </div>
           <div className="relative">
             <LayerStack />
-            <NoteSwift className="top-[17rem] left-0" />
+            <NoteSwift className="top-[19.6rem] right-0" />
           </div>
         </div>
       </Container>

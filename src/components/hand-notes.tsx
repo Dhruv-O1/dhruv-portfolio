@@ -27,32 +27,32 @@ function Pen({ w, h, className, children }: { w: number; h: number; className?: 
   );
 }
 
-/** A yellow highlighter stroke drawn by hand under a phrase. Wrap the phrase with it. */
+/** A yellow highlighter stroke drawn by hand under a phrase. Wrap the phrase with it. It is a
+ * background on an inline span with box-decoration-break: clone, so when the phrase wraps, each
+ * line gets its own stroke that ends with the words. Colour is the --highlight token (#fde118). */
+const STROKE =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 70 4, 150 3, 220 6 S 290 10, 297 7' fill='none' stroke='%23fde118' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E\")";
+
 export function HandUnderline({ children }: { children: React.ReactNode }) {
   return (
-    <span className="relative isolate inline-block">
+    <span
+      className="bg-no-repeat [box-decoration-break:clone] [-webkit-box-decoration-break:clone]"
+      style={{ backgroundImage: STROKE, backgroundSize: "100% 0.3em", backgroundPosition: "0 92%" }}
+    >
       {children}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 300 16"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute -bottom-[0.04em] left-[-2%] -z-10 h-[0.3em] w-[104%]"
-      >
-        <path d="M3 10 C 70 4, 150 3, 220 6 S 290 10, 297 7" fill="none" stroke="var(--highlight)" strokeWidth="9" strokeLinecap="round" />
-      </svg>
     </span>
   );
 }
 
-/** Hero: an arrow from the words to the Swift slab of the layer stack. */
+/** Hero: under the stack's "Swift" label, a short arrow up to it. */
 export function NoteSwift({ className }: { className?: string }) {
   return (
     <span aria-hidden="true" className={cn(pen, "absolute hidden lg:block", className)}>
-      <Pen w={130} h={60}>
-        <path d="M6 56 C 40 54, 90 44, 124 8" />
-        <path d="M113 8 L125 7 L124 19" />
+      <Pen w={40} h={30} className="ml-3">
+        <path d="M30 28 C 14 26, 8 16, 10 3" />
+        <path d="M5 9 L10 2 L15 8" />
       </Pen>
-      <span className={cn(hand, "-mt-1 block -rotate-3")}>the part I love</span>
+      <span className={cn(hand, "mt-0.5 block -rotate-3")}>the part I love</span>
     </span>
   );
 }
