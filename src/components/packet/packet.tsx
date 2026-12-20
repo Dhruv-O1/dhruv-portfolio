@@ -8,15 +8,16 @@ import { Bubble, type Say } from "./bubble";
 import { blip, chord } from "./sound";
 import styles from "./packet.module.css";
 
-// Packet: tap to say hello to Dhruv. Each tap fills it, plays a note and adds to a count
-// shared by every visitor. After 6 taps it is delivered. Around that, it plays along with the
+// Packet: tap to say hello to Dhruv. Each tap fills it and plays a note. After 6 taps the letter
+// is sealed: that adds one hello to a count shared by every visitor, and Packet shows the
+// visitor's number ("hello #32"). Around that, it plays along with the
 // scroll: it rides down the margin, leans as the page moves, follows the cursor with its eyes,
 // collects a stamp per section, cheers at each win when its card sits in the middle of the
 // screen, gets dizzy, and falls asleep. See DESIGN.md ("Packet").
 
 const LEVEL_KEY = "packet:level";
+const MINE_KEY = "packet:mine";
 const STAMP_KEY = "packet:stamps";
-const FLUSH_MS = 600;
 /** Packet stays hidden until the visitor scrolls this far, then swings in. */
 const SHOW_AFTER_PX = 160;
 /** While still empty, Packet swings a little this often to invite a tap. */
@@ -71,7 +72,8 @@ function readStamps(): string[] {
 export function Packet() {
   const pathname = usePathname();
   const [level, setLevel] = useState(0);
-  const [count, setCount] = useState<number | null>(null);
+  /** This visitor's hello number, known once they have sealed the letter. */
+  const [mine, setMine] = useState<number | null>(null);
   const [shown, setShown] = useState(false);
   const [mood, setMood] = useState<Mood>("normal");
   const [stamps, setStamps] = useState<string[]>([]);
@@ -81,8 +83,6 @@ export function Packet() {
   const swingRef = useRef<HTMLDivElement>(null);
   const leanRef = useRef<HTMLDivElement>(null);
   const artRef = useRef<HTMLSpanElement>(null);
-  const pending = useRef(0);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const moodRef = useRef<Mood>("normal");
   const moodTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sayRef = useRef<Say | null>(null);
@@ -166,12 +166,8 @@ export function Packet() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser storage and clock only exist on the client
     if (saved > 0) setLevel(Math.min(saved, LEVELS));
     setStamps(readStamps());
-    fetch("/api/packet")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { count?: number } | null) => {
-        if (typeof d?.count === "number") setCount(d.count);
-      })
-      .catch(() => {});
+    const mineSaved = Number(localStorage.getItem(MINE_KEY));
+    if (mineSaved > 0) setMine(mineSaved);
   }, []);
 
   // Swing in after a little scroll. Once shown, it stays.
@@ -362,26 +358,17 @@ export function Packet() {
 
   // ---------- taps ----------
 
-  // Send taps in one batch after a short pause, and when the page is closed.
-  function flush() {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-    const taps = pending.current;
-    if (!taps) return;
-    pending.current = 0;
-    fetch("/api/packet", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ taps }), keepalive: true })
+  // The hello is counted once, when the letter is sealed; the answer is this visitor's number.
+  function sendHello() {
+    fetch("/api/packet", { method: "POST", keepalive: true })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { count?: number } | null) => {
-        if (typeof d?.count === "number") setCount((c) => Math.max(c ?? 0, d.count as number));
+        if (typeof d?.count !== "number") return;
+        setMine(d.count);
+        localStorage.setItem(MINE_KEY, String(d.count));
       })
       .catch(() => {});
   }
-
-  useEffect(() => {
-    const onHide = () => flush();
-    window.addEventListener("pagehide", onHide);
-    return () => window.removeEventListener("pagehide", onHide);
-  }, []);
 
   function tap() {
     if (moodRef.current === "sleep") setMoodNow("normal");
@@ -400,11 +387,8 @@ export function Packet() {
     if (next === LEVELS) {
       chord();
       speak({ kind: "secret", text: SECRET, ms: 6500, prio: 3 });
+      sendHello();
     } else blip(next);
-    setCount((c) => (c === null ? c : c + 1));
-    pending.current += 1;
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(flush, FLUSH_MS);
   }
 
   function act(action: NonNullable<Say["action"]>) {
@@ -429,7 +413,7 @@ export function Packet() {
     <aside ref={dockRef} aria-label="Packet, a small game: tap to say hello" className={styles.dock}>
       <div
         ref={swingRef}
-        className={`${styles.swingIn} relative flex flex-col items-center gap-0.5 rounded-xl border border-border bg-background/90 px-2.5 pt-2 pb-1.5 shadow-float backdrop-blur-sm min-[1360px]:border-0 min-[1360px]:bg-transparent min-[1360px]:p-0 min-[1360px]:shadow-none min-[1360px]:backdrop-blur-none`}
+        className={`${styles.swingIn} relative flex flex-col items-center gap-0.5`}
       >
         <div ref={leanRef} className={cn(styles.lean, mood === "dizzy" && styles.dizzy)}>
           <button
@@ -438,7 +422,7 @@ export function Packet() {
             aria-label={label}
             className="relative grid size-14 cursor-pointer place-items-center rounded-lg outline-offset-2 select-none [-webkit-tap-highlight-color:transparent] min-[1360px]:size-[4.5rem]"
           >
-            <span ref={artRef} className="block w-full">
+            <span ref={artRef} className="block w-full drop-shadow-[0_2px_6px_rgb(0_0_0/0.18)]">
               <PacketArt level={level} eyes={eyes} stamps={stamps.length} id="packet-float" />
             </span>
             {mood === "sleep" ? (
@@ -449,11 +433,10 @@ export function Packet() {
             ) : null}
           </button>
         </div>
-        {count !== null ? (
-          <span className="font-mono text-xs text-muted-foreground tabular-nums" aria-live="polite">
-            {count.toLocaleString("en-US")} hellos
-          </span>
-        ) : null}
+        {/* The count is the reward: it shows only after the 6th tap. */}
+        <span className="font-mono text-xs text-muted-foreground tabular-nums" aria-live="polite">
+          {delivered && mine !== null ? `hello #${mine.toLocaleString("en-US")}` : ""}
+        </span>
         {say ? <Bubble key={`${say.kind}-${say.text}`} say={say} onAction={act} /> : null}
       </div>
     </aside>

@@ -1,15 +1,17 @@
 /* Signature move: a phone in a video call. The app goes to the background, the call becomes PiP,
    and then the phone opens into the layers that made that happen.
    layer-scene.tsx sets [data-pip] at 0.6 s and [data-open] at 1.2 s after the phone is on screen;
-   --p (0 = closed, 1 = open) eases over 0.9 s, so it is all done by about 2 s. Plays once. */
+   --open (0 = closed, 1 = open) eases over 0.9 s, so it is all done by about 2 s. Plays once. */
 
-@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* Named --open, not --p: the story panels register their own --p (not inherited), and a second
+   @property with the same name would win on pages where both stylesheets are loaded. */
+@property --open { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .scene {
-  --p: 0;
+  --open: 0;
   --gap: 62px;
-  transition: --p 900ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition: --open 900ms cubic-bezier(0.65, 0, 0.35, 1);
   --w: 160px;
   --h: 236px;
   --shift: -56px;
@@ -42,7 +44,7 @@
   transform-style: preserve-3d;
   /* Closed: 3px apart, so together they read as the phone's body. Open: a full gap apart,
      with the screen (i = 3) fixed and the others dropping below it. */
-  --z: calc(var(--i) * 3px + (var(--i) - 3) * (var(--gap) - 3px) * var(--p));
+  --z: calc(var(--i) * 3px + (var(--i) - 3) * (var(--gap) - 3px) * var(--open));
   --z-open: calc(var(--i) * 3px + (var(--i) - 3) * (var(--gap) - 3px));
 }
 
@@ -104,8 +106,8 @@
   height: calc(var(--gap) * 3);
   border-left: 1.5px dashed color-mix(in oklab, var(--foreground) 35%, transparent);
   transform-origin: top;
-  transform: translateZ(calc(-3 * (var(--gap) - 3px) * var(--p))) rotateX(90deg) scaleY(var(--p));
-  opacity: var(--p);
+  transform: translateZ(calc(-3 * (var(--gap) - 3px) * var(--open))) rotateX(90deg) scaleY(var(--open));
+  opacity: var(--open);
 }
 .tl { left: 7px; top: 7px; }
 .tr { left: calc(100% - 7px); top: 7px; }
@@ -135,7 +137,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: calc((var(--p) - 0.55) * 2.4);
+  opacity: calc((var(--open) - 0.55) * 2.4);
 }
 .label {
   position: absolute;
@@ -151,7 +153,7 @@
   white-space: nowrap;
   transition: color 150ms;
 }
-.scene[data-open] { --p: 1; }
+.scene[data-open] { --open: 1; }
 .scene:not([data-open]) .label { pointer-events: none; }
 /* The leader line runs back to the slab's corner, ending in a dot. */
 .label::before {
@@ -182,7 +184,7 @@
 .root:has([data-layer="2"]:is(:hover, :focus-visible)) .layer[data-layer="2"],
 .root:has([data-layer="3"]:is(:hover, :focus-visible)) .layer[data-layer="3"] {
   opacity: 1;
-  --lift: calc(24px * var(--p));
+  --lift: calc(24px * var(--open));
 }
 .root:has([data-layer="0"]:is(:hover, :focus-visible)) .label[data-layer="0"],
 .root:has([data-layer="1"]:is(:hover, :focus-visible)) .label[data-layer="1"],

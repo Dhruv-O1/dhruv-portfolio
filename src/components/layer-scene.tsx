@@ -6,7 +6,7 @@ import styles from "./layer-stack.module.css";
 /**
  * The parts of the hero phone that need script:
  * - it plays once when on screen: [data-pip] (the call shrinks into PiP), then [data-open]
- *   (CSS eases --p from 0 to 1); with reduced motion both are set at once, with no ease.
+ *   (CSS eases --open from 0 to 1); with reduced motion both are set at once, with no ease.
  * - Each side label sits level with its slab's right corner, with a line that ends on it.
  */
 export function LayerScene({ children }: { children: React.ReactNode }) {
@@ -33,6 +33,11 @@ export function LayerScene({ children }: { children: React.ReactNode }) {
         label.style.setProperty("--reach", `${(lx - c.x).toFixed(1)}px`);
       });
     };
+
+    // Start closed every time this runs. Next.js keeps the home page alive (hidden) while another
+    // page is open and runs this again when the visitor comes back, so the opening plays again.
+    delete scene.dataset.open;
+    delete scene.dataset.pip;
 
     // Labels are placed on the open position at once (the ghost planes), then fade in as it opens.
     placeLabels();

@@ -57,12 +57,12 @@ Packet is a sealed message with a face. It is the one thing a visitor plays with
 
 - **Entrance:** hidden at first; after 160 px of scroll it swings in like a hanging sign. While still empty it swings a little every 6 s to invite a tap (no "tap me" text).
 - **Where:** fixed in the right margin on screens 1360 px and wider; a small card at top-right on smaller screens, hanging just under the header.
-- **Tap:** each tap squishes it, raises the highlighter-yellow fill one step, sinks the letter a little, warms the blush and plays one note (a pentatonic step, higher each tap). The global count goes up by 1.
+- **Tap:** each tap squishes it, raises the highlighter-yellow fill one step, sinks the letter a little, warms the blush and plays one note (a pentatonic step, higher each tap).
 - **Levels:** 0 = grey, flat mouth, letter out, lock open and tilted. 1–5 = ink outline, growing smile. 6 = delivered: flap folds shut, lock straightens and clicks shut, happy eyes, open grin, ink-bar burst, a rising chord. After 6, taps only wiggle and play a note; one visitor adds at most 6.
 - **Cute rules:** round squat body, big low face, eyes with a shine dot, pink blush (#ff8fa3). The lock is a charm on the corner, never on the face.
 - **Sound:** made in code (Web Audio), only on tap, no audio files. No mute button (Dhruv's choice).
-- **Count label:** "N hellos": each tap is a small hello to Dhruv.
-- **Count:** `/api/packet` (GET count, POST 1–6 taps), Upstash Redis in production, 12 taps per IP per 10 minutes. Without Redis env vars it counts in memory.
+- **Count label:** hidden until the 6th tap. Then "hello #N": the visitor's own number, kept in the browser. One hello per visitor, counted when the letter is sealed (Dhruv, Dec 2026: "31 hellos" must mean 31 people, not taps).
+- **Count:** `/api/packet` (GET count, POST adds one hello and answers the new total), Upstash Redis in production, 5 hellos per IP per 10 minutes (shared office IPs). Without Redis env vars it counts in memory.
 - **Reduced motion:** no squish, blink, fold or burst; the fill, face and sound still change.
 - **Across the scroll:**
   - **Rides the margin:** on wide screens Packet moves down the right margin with the page (a progress marker) and leans like a hanging sign while the page moves.
