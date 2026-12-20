@@ -146,7 +146,7 @@
   translate: 0 -50%;
   pointer-events: auto;
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1;
   color: var(--foreground);
@@ -205,5 +205,5 @@
 @media (max-width: 639px) {
   .scene { --gap: 50px; --w: 132px; --h: 195px; --shift: -40px; height: 360px; }
   .stack { transform: translateY(-64px) rotateX(56deg) rotateZ(-42deg); }
-  .label { font-size: 13px; }
+  .label { font-size: 0.8125rem; }
 }

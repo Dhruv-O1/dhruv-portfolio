@@ -185,6 +185,8 @@
 
 @layer base {
   html {
+    color-scheme: light;
+    accent-color: var(--foreground);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }

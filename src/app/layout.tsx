@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Caveat, Hubot_Sans, Martian_Mono, Mona_Sans } from "next/font/google";
 import { IconoirProvider } from "iconoir-react";
 import { SiteHeader } from "@/components/site-header";
@@ -17,8 +17,18 @@ const martian = Martian_Mono({ variable: "--font-martian", subsets: ["latin"], a
 // Caveat: only for the hand-drawn margin notes.
 const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: "500" });
 
+// The site is light only for now: tell the browser, so its own UI (scrollbars, controls) and
+// "auto dark" features match the page. Modern Web Guidance: dark-mode, browser-ui-theming.
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#fbfdff",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // Follow the phone's text-size setting (Dynamic Type, Android font scale). All type is in rem,
+  // and the root font size is never set. Modern Web Guidance: respect-os-text-scale.
+  other: { "text-scale": "scale" },
   title: { default: site.title, template: `%s | ${profile.name}` },
   description: site.description,
   keywords: [...site.keywords],

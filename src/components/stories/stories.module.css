@@ -7,7 +7,7 @@
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   container-type: inline-size;
 }
 .stage * {

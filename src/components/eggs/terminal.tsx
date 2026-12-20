@@ -241,7 +241,7 @@ export function Terminal() {
     <div
       role="dialog"
       aria-label="Terminal"
-      className="fixed bottom-3 left-3 z-50 flex max-h-[min(26rem,60vh)] w-[min(30rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121418] font-mono text-[13px] leading-relaxed text-[#d8dde3] shadow-[0_2px_4px_rgb(0_0_0/0.2),0_24px_60px_-16px_rgb(0_0_0/0.55)]"
+      className="fixed bottom-3 left-3 z-50 flex max-h-[min(26rem,60vh)] w-[min(30rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121418] font-mono text-[0.8125rem] leading-relaxed text-[#d8dde3] shadow-[0_2px_4px_rgb(0_0_0/0.2),0_24px_60px_-16px_rgb(0_0_0/0.55)]"
       onKeyDown={(e) => {
         if (e.key === "Escape") close();
       }}
@@ -321,7 +321,7 @@ export function Terminal() {
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
-          className="flex-1 bg-transparent text-base text-[#d8dde3] outline-none sm:text-[13px]"
+          className="flex-1 bg-transparent text-base text-[#d8dde3] outline-none sm:text-[0.8125rem]"
         />
       </form>
     </div>

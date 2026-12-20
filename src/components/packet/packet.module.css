@@ -170,7 +170,7 @@
 }
 .zz span:nth-child(2) {
   animation-delay: 0.8s;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 @keyframes z-up {
   0% { opacity: 0; transform: translate(0, 6px); }
@@ -196,7 +196,7 @@
   backdrop-filter: blur(16px) saturate(1.4);
   border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
   color: var(--foreground);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.35;
   font-weight: 600;
   box-shadow:
@@ -228,7 +228,7 @@ button.bubble {
 }
 .win {
   display: block;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   color: var(--link);
   margin-bottom: 2px;
@@ -237,7 +237,7 @@ button.bubble {
   font-family: var(--font-martian), monospace;
   font-stretch: 87.5%;
   font-weight: 500;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 /* Email button in Contact: Packet seals, then flies off toward the top right. */
