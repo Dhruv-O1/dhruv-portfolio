@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Do not tell visitors which framework runs the site (no X-Powered-By header).
+  poweredByHeader: false,
   // Easter egg for people who read the Network tab. See DESIGN.md ("Easter eggs").
   async headers() {
     return [
