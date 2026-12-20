@@ -32,9 +32,11 @@ type Props = {
   lookAround?: boolean;
   /** clipPath ids must be unique on the page. */
   id?: string;
+  /** Easter egg (type "peaky"): a flat cap. */
+  cap?: boolean;
 };
 
-export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false, id = "packet" }: Props) {
+export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false, id = "packet", cap = false }: Props) {
   const delivered = level >= LEVELS;
   const ink = level > 0 ? "var(--foreground)" : "var(--control)";
   const shownEyes = eyes === "auto" ? (delivered ? "happy" : "dot") : eyes;
@@ -137,6 +139,20 @@ export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false
           strokeLinejoin="round"
         />
       </g>
+
+      {/* Flat cap (easter egg): our own drawing, a nod to a favourite series. */}
+      {cap ? (
+        <g className={styles.cap}>
+          <path
+            d="M18 30C20 16 34 10 46 10s22 5 24 16l4 3c2 2-2 4-8 3H22c-5 0-6-1-4-2Z"
+            fill="#3b3f46"
+            stroke="var(--foreground)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path d="M24 27c10-5 32-5 42-1M58 14l2-5" fill="none" stroke="#6b717a" strokeWidth="1.4" strokeLinecap="round" />
+        </g>
+      ) : null}
 
       {/* Stamps: one sticker per section visited, stuck over the edges like a well-travelled letter. */}
       {STAMP_SPOTS.slice(0, stamps).map((s, i) => (

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { findEgg } from "@/lib/eggs";
 import { LEVELS, PacketArt, type PacketEyes } from "./packet-art";
 import { Bubble, type Say } from "./bubble";
 import { blip, chord } from "./sound";
@@ -18,6 +19,7 @@ import styles from "./packet.module.css";
 const LEVEL_KEY = "packet:level";
 const MINE_KEY = "packet:mine";
 const STAMP_KEY = "packet:stamps";
+const CAP_KEY = "packet:cap";
 /** Packet stays hidden until the visitor scrolls this far, then swings in. */
 const SHOW_AFTER_PX = 160;
 /** While still empty, Packet swings a little this often to invite a tap. */
@@ -78,6 +80,8 @@ export function Packet() {
   const [mood, setMood] = useState<Mood>("normal");
   const [stamps, setStamps] = useState<string[]>([]);
   const [say, setSay] = useState<Say | null>(null);
+  /** Easter egg: typing "peaky" gives Packet a flat cap for the rest of the visit. */
+  const [cap, setCap] = useState(false);
 
   const dockRef = useRef<HTMLElement>(null);
   const swingRef = useRef<HTMLDivElement>(null);
@@ -168,7 +172,26 @@ export function Packet() {
     setStamps(readStamps());
     const mineSaved = Number(localStorage.getItem(MINE_KEY));
     if (mineSaved > 0) setMine(mineSaved);
+    try {
+      if (sessionStorage.getItem(CAP_KEY) === "1") setCap(true);
+    } catch {}
   }, []);
+
+  // Easter egg: the flat cap. Packet comes out if it was still hidden, and says its line.
+  useEffect(() => {
+    const onCap = () => {
+      setCap(true);
+      setShown(true);
+      try {
+        sessionStorage.setItem(CAP_KEY, "1");
+      } catch {}
+      findEgg("peaky");
+      speak({ kind: "note", text: "By order of… the hiring manager?", ms: 4500, prio: 3 });
+      play(JUMP, 700);
+    };
+    window.addEventListener("egg:peaky", onCap);
+    return () => window.removeEventListener("egg:peaky", onCap);
+  }, [speak, play]);
 
   // Swing in after a little scroll. Once shown, it stays.
   useEffect(() => {
@@ -423,7 +446,7 @@ export function Packet() {
             className="relative grid size-14 cursor-pointer place-items-center rounded-lg outline-offset-2 select-none [-webkit-tap-highlight-color:transparent] min-[1360px]:size-[4.5rem]"
           >
             <span ref={artRef} className="block w-full drop-shadow-[0_2px_6px_rgb(0_0_0/0.18)]">
-              <PacketArt level={level} eyes={eyes} stamps={stamps.length} id="packet-float" />
+              <PacketArt level={level} eyes={eyes} stamps={stamps.length} cap={cap} id="packet-float" />
             </span>
             {mood === "sleep" ? (
               <span className={styles.zz} aria-hidden="true">

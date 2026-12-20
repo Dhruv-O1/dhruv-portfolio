@@ -1,0 +1,55 @@
+/* Horse: legs swing and the body bobs while it gallops. Still under reduced motion. */
+.legA,
+.legB {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: leg 0.28s ease-in-out infinite alternate;
+}
+.legB {
+  animation-delay: -0.14s;
+}
+.body {
+  animation: bob 0.28s ease-in-out infinite alternate;
+}
+@keyframes leg {
+  from {
+    transform: rotate(28deg);
+  }
+  to {
+    transform: rotate(-28deg);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+/* Volleyball: a small ball with three seams. */
+.ball {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #f1f2f4 45%, #d6dae0);
+  border: 1.5px solid var(--foreground);
+}
+.ball::before,
+.ball::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: var(--foreground);
+}
+.ball::after {
+  transform: rotate(120deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legA,
+  .legB,
+  .body {
+    animation: none;
+  }
+}

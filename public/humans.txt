@@ -1,0 +1,20 @@
+/* TEAM */
+Developer: Dhruv Vaishnav
+Role: React Native, down to the native Swift layer
+Location: Ahmedabad, Gujarat, India
+GitHub: https://github.com/Dhruv-O1
+
+/* OFF THE KEYBOARD */
+Horse riding
+Volleyball
+Iron Man (the suit is just a very good native module)
+Peaky Blinders
+
+/* SITE */
+Built with: Next.js 16, React 19, Tailwind CSS 4, CSS 3D
+Fonts: Mona Sans, Hubot Sans, Martian Mono
+Icons: Iconoir
+
+/* FOR YOU */
+Password: saddle
+Press ` on the site to open the terminal, then type it.

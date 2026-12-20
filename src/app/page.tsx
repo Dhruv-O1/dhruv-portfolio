@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowDown } from "iconoir-react";
 import { Container, Eyebrow, Section } from "@/components/container";
 import { ContactBlock } from "@/components/contact-block";
+import { Volleyball } from "@/components/eggs/volleyball";
 import { LayerStack } from "@/components/layer-stack";
 import { ProjectRow, ProjectTile } from "@/components/project-card";
 import { buttonVariants } from "@/components/ui/button";
@@ -164,6 +165,7 @@ function AboutSection() {
               </li>
             ))}
           </ul>
+          <Volleyball />
         </aside>
       </div>
     </Section>

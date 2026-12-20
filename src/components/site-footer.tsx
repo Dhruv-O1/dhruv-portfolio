@@ -1,13 +1,18 @@
 import { Container } from "@/components/container";
+import { Horse, SecretsMark } from "@/components/eggs/footer-eggs";
 import { contact, links, profile } from "@/content/profile";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-border py-10 text-sm text-muted-foreground">
       <Container className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {profile.name}. {profile.location}.
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p>
+            © {profile.name}. {profile.location}.
+          </p>
+          <Horse />
+          <SecretsMark />
+        </div>
         <ul className="flex flex-wrap gap-5">
           <li>
             <a className="hover:text-foreground" href={`mailto:${contact.email}`}>

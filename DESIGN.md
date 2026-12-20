@@ -87,3 +87,25 @@ Packet is a sealed message with a face. It is the one thing a visitor plays with
 - **Projects:** encrypted chat, native Swift modules, Shree Umiya Timbers, OQ/PQ validation (`src/components/stories/slugs.ts`). Others keep the plain layout.
 - **Truth rule:** only facts from `projects.ts`. Client-reported numbers say so. Lighthouse numbers were measured on the live site (desktop, Dec 2026): 96 performance, 100 accessibility, 100 SEO. No invented times or rankings.
 - **Reduced motion:** every scene shows its last frame at once.
+
+## Easter eggs
+
+Hidden details for people who look closely. They are the one exception to "motion must explain
+something": each starts only when the visitor does something, never on its own. None runs while
+the visitor types in a field. Reduced motion gets still versions. Code: `src/components/eggs/`,
+store: `src/lib/eggs.ts` (found eggs in localStorage, "Secrets n / 10" in the footer).
+
+| Egg | How it is found |
+| --- | --- |
+| Console hello | Open dev tools: an ASCII note and `dhruv.help()` (also `stack`, `hire`, `secrets`, `terminal`) |
+| View-source note | HTML comment at the top of `<body>`; password `layers` |
+| Response headers | `x-built-by`, `x-hiring`, `x-password: bridge` (next.config.ts) |
+| humans.txt | `/humans.txt` (linked as `rel="author"`); password `saddle`; lists horse riding, volleyball, Iron Man, Peaky Blinders |
+| Terminal | Press `` ` ``, type `sudo` anywhere, or click the footer's secrets mark. `sudo hire dhruv` goes to Contact |
+| Shortcuts | `?` opens the list: `g w/e/s/a/c` jump to a section, `t` to the top |
+| Horse riding | Horseshoe in the footer, or type `horse`: a horse gallops along the bottom of the screen |
+| Volleyball | Ball under the About list: keep it up 3 times |
+| Iron Man nod | Type `jarvis`: the terminal turns into "jarvis mode" with a glowing core (our own drawing) |
+| Peaky Blinders nod | Type `peaky`: Packet wears a flat cap for the visit and says "By order of… the hiring manager?" |
+
+Nods only: our own drawings and short phrases, no logos, characters, music or quotes.

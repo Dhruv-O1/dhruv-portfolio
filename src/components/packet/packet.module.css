@@ -265,3 +265,20 @@ button.bubble {
 @keyframes fade-out {
   to { opacity: 0; }
 }
+
+/* Easter egg: the flat cap drops on with a small bounce. */
+.cap {
+  transform-box: view-box;
+  animation: capOn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes capOn {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cap {
+    animation: none;
+  }
+}

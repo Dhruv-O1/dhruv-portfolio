@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { Packet } from "@/components/packet/packet";
+import { Eggs } from "@/components/eggs/eggs";
 import { links, profile, site } from "@/content/profile";
 import "./globals.css";
 
@@ -41,6 +42,17 @@ const personJsonLd = {
   sameAs: [links.github, links.linkedin],
 };
 
+const SOURCE_NOTE = `<!--
+   .------.
+   | ▒▒▒▒ |   UI
+   | ▒▒▒▒ |   JavaScript
+   | ▒▒▒▒ |   Bridge
+   '------'   Swift
+
+   Hello, source reader. This site was built by hand, down to the last layer.
+   Password: layers   (press \` to open the terminal, then type it)
+-->`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -49,6 +61,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${mona.variable} ${hubot.variable} ${martian.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        {/* For people who read page sources. React cannot write an HTML comment, so it goes in as HTML. */}
+        <div hidden dangerouslySetInnerHTML={{ __html: SOURCE_NOTE }} />
+        <link rel="author" href="/humans.txt" />
         {/* Every icon sits next to a text label, so icons are hidden from screen readers. One stroke for all. */}
         <IconoirProvider iconProps={{ "aria-hidden": true, strokeWidth: 1.5 }}>
           <a
@@ -64,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
           <WhatsAppFab />
           <Packet />
+          <Eggs />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
