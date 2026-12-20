@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { eggSignal, findEgg } from "@/lib/eggs";
 import { Terminal } from "./terminal";
 import { Shortcuts } from "./shortcuts";
+import { Reactor } from "./reactor";
 
 // Mounted once in the layout. Listens for typed words and shortcuts anywhere on the page
 // (never while the visitor types in a field), says hello in the console, and holds the
@@ -12,7 +13,7 @@ import { Shortcuts } from "./shortcuts";
 
 const WORDS: Record<string, () => void> = {
   sudo: () => eggSignal("terminal", "sudo "),
-  jarvis: () => eggSignal("terminal", "jarvis"),
+  jarvis: () => eggSignal("jarvis"),
   peaky: () => eggSignal("peaky"),
   horse: () => eggSignal("horse"),
 };
@@ -96,6 +97,7 @@ export function Eggs() {
   return (
     <>
       <Terminal />
+      <Reactor />
       {help ? <Shortcuts onClose={() => setHelp(false)} /> : null}
     </>
   );

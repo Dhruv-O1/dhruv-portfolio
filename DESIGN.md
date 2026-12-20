@@ -103,9 +103,9 @@ store: `src/lib/eggs.ts` (found eggs in localStorage, "Secrets n / 10" in the fo
 | humans.txt | `/humans.txt` (linked as `rel="author"`); password `saddle`; lists horse riding, volleyball, Iron Man, Peaky Blinders |
 | Terminal | Press `` ` ``, type `sudo` anywhere, or click the footer's secrets mark. `sudo hire dhruv` goes to Contact |
 | Shortcuts | `?` opens the list: `g w/e/s/a/c` jump to a section, `t` to the top |
-| Horse riding | Horseshoe in the footer, or type `horse`: a horse gallops along the bottom of the screen |
+| Horse riding | Horseshoe in the footer, or type `horse`: a horse (jointed legs, one rAF timeline) gallops in, stops mid-screen, rears up on its hind legs, then runs off right |
 | Volleyball | Ball under the About list: keep it up 3 times |
-| Iron Man nod | Type `jarvis`: the terminal turns into "jarvis mode" with a glowing core (our own drawing) |
-| Peaky Blinders nod | Type `peaky`: Packet wears a flat cap for the visit and says "By order of… the hiring manager?" |
+| Iron Man nod | Type `jarvis`: a 2.8 s arc-reactor power-up (HUD rings, 10 coils light in turn, core glows, "At your service." types out), then it shrinks into the terminal, which opens in jarvis mode and types its replies. Our own drawing |
+| Peaky Blinders nod | Type `peaky`: for 5 s Packet wears a flat cap and a hard stare (slanted eyes, small smile) and says "By order of the Peaky Blinders.", then the cap lifts off |
 
 Nods only: our own drawings and short phrases, no logos, characters, music or quotes.

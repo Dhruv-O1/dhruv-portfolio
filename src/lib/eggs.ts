@@ -11,7 +11,7 @@ export const EGGS = {
   horse: { name: "The horse", hint: "Something in the footer likes to gallop." },
   volley: { name: "The volleyball", hint: "A ball hides in the About section. Keep it up 3 times." },
   jarvis: { name: "The assistant", hint: "Every genius in a suit has an assistant. Type its name." },
-  peaky: { name: "The flat cap", hint: "By order of… type the family's first word." },
+  peaky: { name: "By order of the Peaky Blinders", hint: "A family from Birmingham. Type their first word." },
 } as const;
 
 export type EggId = keyof typeof EGGS;
@@ -40,8 +40,8 @@ export function findEgg(id: EggId): boolean {
   return true;
 }
 
-/** Ask an egg to play: "terminal" (detail: text to put in the prompt), "horse", "peaky". */
-export function eggSignal(name: "terminal" | "horse" | "peaky", detail?: string) {
+/** Ask an egg to play: "terminal" (detail: text to put in the prompt), "horse", "peaky", "jarvis". */
+export function eggSignal(name: "terminal" | "horse" | "peaky" | "jarvis", detail?: string) {
   window.dispatchEvent(new CustomEvent(`egg:${name}`, { detail }));
 }
 

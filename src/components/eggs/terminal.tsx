@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { EGG_IDS, EGGS, eggSignal, findEgg, foundEggs, type EggId } from "@/lib/eggs";
+import { EGG_IDS, EGGS, eggSignal, findEgg, foundEggs, reducedMotion, type EggId } from "@/lib/eggs";
 
 // A small terminal. Opens with ` (backtick), by typing "sudo" or "jarvis" anywhere, from
 // dhruv.terminal() in the console, or from the footer's secrets mark. The passwords hidden in
@@ -13,6 +13,26 @@ type Line = { cmd?: string; out: ReactNode };
 const PASSWORDS: Record<string, EggId> = { layers: "source", bridge: "headers", saddle: "humans" };
 const SECTIONS = ["work", "experience", "skills", "about", "contact"];
 const HELP = "help · whoami · stack · ls · cd <section> · secrets · sudo hire dhruv · clear · exit";
+
+/** Text that types out letter by letter (jarvis mode). Shows at once under reduced motion. */
+function Typed({ text, cyan = false }: { text: string; cyan?: boolean }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (reducedMotion()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- no animation: show the text at once
+      setN(text.length);
+      return;
+    }
+    const id = setInterval(() => setN((v) => (v >= text.length ? v : v + 1)), 22);
+    return () => clearInterval(id);
+  }, [text]);
+  return (
+    <span className={cyan ? "text-[#8fe3ff]" : undefined}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{text.slice(0, n)}</span>
+    </span>
+  );
+}
 
 export function Terminal() {
   const router = useRouter();
@@ -45,8 +65,17 @@ export function Terminal() {
     (raw: string) => {
       const cmd = raw.trim();
       const low = cmd.toLowerCase().replace(/\s+/g, " ");
-      const say = (out: ReactNode) => setLines((l) => [...l, { cmd, out }]);
+      // In jarvis mode, plain replies type out like a voice.
+      const say = (out: ReactNode) =>
+        setLines((l) => [...l, { cmd, out: jarvis && typeof out === "string" ? <Typed text={out} /> : out }]);
       if (!cmd) return;
+      // Sent by the reactor when its power-up ends: jarvis mode on, no command shown.
+      if (cmd === "__jarvis_online") {
+        setJarvis(true);
+        findEgg("jarvis");
+        setLines((l) => [...l, { out: <Typed text="At your service. Type help to see what I can do." cyan /> }]);
+        return;
+      }
       history.current = [cmd, ...history.current].slice(0, 20);
       hIndex.current = -1;
 
@@ -96,19 +125,18 @@ export function Terminal() {
         );
       }
       if (low === "jarvis") {
-        setJarvis(true);
-        findEgg("jarvis");
-        return say(<span className="text-[#8fe3ff]">At your service. Shall I run help?</span>);
+        say("Powering up…");
+        eggSignal("jarvis");
+        return;
       }
       if (low === "peaky") {
         eggSignal("peaky");
-        return say("Packet has a new cap. Look to the right.");
+        return say("By order of the Peaky Blinders. Look at Packet.");
       }
       if (low === "horse") {
         eggSignal("horse");
         return say("Saddling up. Look at the footer.");
       }
-      if (jarvis && (low === "yes" || low === "y")) return say(HELP);
       say(`command not found: ${cmd.split(" ")[0]}. Try help`);
     },
     [close, go, jarvis],

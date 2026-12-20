@@ -11,7 +11,7 @@ import styles from "./packet.module.css";
 
 export const LEVELS = 6;
 
-export type PacketEyes = "auto" | "happy" | "closed" | "spiral";
+export type PacketEyes = "auto" | "happy" | "closed" | "spiral" | "menace";
 
 const BLUSH = "#ff8fa3";
 /** Stamp colours, in the order the sections are visited. */
@@ -32,11 +32,11 @@ type Props = {
   lookAround?: boolean;
   /** clipPath ids must be unique on the page. */
   id?: string;
-  /** Easter egg (type "peaky"): a flat cap. */
-  cap?: boolean;
+  /** Easter egg (type "peaky"): a flat cap; "off" plays it lifting away. */
+  cap?: "on" | "off" | null;
 };
 
-export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false, id = "packet", cap = false }: Props) {
+export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false, id = "packet", cap = null }: Props) {
   const delivered = level >= LEVELS;
   const ink = level > 0 ? "var(--foreground)" : "var(--control)";
   const shownEyes = eyes === "auto" ? (delivered ? "happy" : "dot") : eyes;
@@ -113,6 +113,12 @@ export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false
               <path d="M51 56 Q56 59.5 61 56" />
             </g>
 
+          ) : shownEyes === "menace" ? (
+            // The hard stare (easter egg): thick slanted eyes, inner ends low.
+            <g fill="none" stroke={ink} strokeWidth="3.4" strokeLinecap="round">
+              <path d="M27 53 L37 57.5" />
+              <path d="M51 57.5 L61 53" />
+            </g>
           ) : shownEyes === "spiral" ? (
             <g fill="none" stroke={ink} strokeWidth="1.8" className={styles.spiral}>
               <circle cx="32" cy="56" r="4.6" />
@@ -142,7 +148,7 @@ export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false
 
       {/* Flat cap (easter egg): our own drawing, a nod to a favourite series. */}
       {cap ? (
-        <g className={styles.cap}>
+        <g className={cap === "off" ? `${styles.cap} ${styles.capOff}` : styles.cap}>
           <path
             d="M18 30C20 16 34 10 46 10s22 5 24 16l4 3c2 2-2 4-8 3H22c-5 0-6-1-4-2Z"
             fill="#3b3f46"
@@ -175,6 +181,7 @@ export function PacketArt({ level, eyes = "auto", stamps = 0, lookAround = false
 
 /** Small and flat at 0, a growing smile from 1 to 5, an open grin when delivered or cheering. */
 function mouth(level: number, eyes: string) {
+  if (eyes === "menace") return "M39 63 Q44 67 49 63";
   if (eyes === "spiral") return "M40 65 Q42 63 44 65 Q46 67 48 65";
   if (eyes === "closed") return "M42 65 Q44 66.5 46 65";
   if (eyes === "happy") return "M38 63 Q44 71 50 63 Z";

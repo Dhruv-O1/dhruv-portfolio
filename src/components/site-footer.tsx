@@ -1,5 +1,6 @@
 import { Container } from "@/components/container";
-import { Horse, SecretsMark } from "@/components/eggs/footer-eggs";
+import { SecretsMark } from "@/components/eggs/footer-eggs";
+import { Horse } from "@/components/eggs/horse";
 import { contact, links, profile } from "@/content/profile";
 
 export function SiteFooter() {

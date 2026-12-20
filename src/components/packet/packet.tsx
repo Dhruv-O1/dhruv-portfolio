@@ -19,7 +19,8 @@ import styles from "./packet.module.css";
 const LEVEL_KEY = "packet:level";
 const MINE_KEY = "packet:mine";
 const STAMP_KEY = "packet:stamps";
-const CAP_KEY = "packet:cap";
+/** Easter egg ("peaky"): how long the flat cap and the hard stare last. */
+const PEAKY_MS = 5000;
 /** Packet stays hidden until the visitor scrolls this far, then swings in. */
 const SHOW_AFTER_PX = 160;
 /** While still empty, Packet swings a little this often to invite a tap. */
@@ -39,7 +40,7 @@ const SECTIONS = [
 ] as const;
 const SECRET = "Thanks for the hello. I read every one. Dhruv";
 
-type Mood = "normal" | "happy" | "dizzy" | "sleep";
+type Mood = "normal" | "happy" | "dizzy" | "sleep" | "menace";
 
 const SWING: Keyframe[] = [
   { transform: "rotate(0)" },
@@ -80,8 +81,8 @@ export function Packet() {
   const [mood, setMood] = useState<Mood>("normal");
   const [stamps, setStamps] = useState<string[]>([]);
   const [say, setSay] = useState<Say | null>(null);
-  /** Easter egg: typing "peaky" gives Packet a flat cap for the rest of the visit. */
-  const [cap, setCap] = useState(false);
+  /** Easter egg: typing "peaky" gives Packet a flat cap and a hard stare for 5 s. */
+  const [cap, setCap] = useState<"on" | "off" | null>(null);
 
   const dockRef = useRef<HTMLElement>(null);
   const swingRef = useRef<HTMLDivElement>(null);
@@ -125,7 +126,7 @@ export function Packet() {
   }, []);
 
   const cheer = useCallback(() => {
-    if (moodRef.current === "dizzy") return;
+    if (moodRef.current === "dizzy" || moodRef.current === "menace") return;
     setMoodNow("happy", 1400);
     play(JUMP, 700);
   }, [play, setMoodNow]);
@@ -172,26 +173,31 @@ export function Packet() {
     setStamps(readStamps());
     const mineSaved = Number(localStorage.getItem(MINE_KEY));
     if (mineSaved > 0) setMine(mineSaved);
-    try {
-      if (sessionStorage.getItem(CAP_KEY) === "1") setCap(true);
-    } catch {}
   }, []);
 
   // Easter egg: the flat cap. Packet comes out if it was still hidden, and says its line.
   useEffect(() => {
+    let off: ReturnType<typeof setTimeout> | undefined;
+    let gone: ReturnType<typeof setTimeout> | undefined;
     const onCap = () => {
-      setCap(true);
+      clearTimeout(off);
+      clearTimeout(gone);
+      setCap("on");
       setShown(true);
-      try {
-        sessionStorage.setItem(CAP_KEY, "1");
-      } catch {}
       findEgg("peaky");
-      speak({ kind: "note", text: "By order of… the hiring manager?", ms: 4500, prio: 3 });
-      play(JUMP, 700);
+      setMoodNow("menace", PEAKY_MS);
+      speak({ kind: "note", text: "By order of the Peaky Blinders.", ms: PEAKY_MS, prio: 3 });
+      // The cap lifts off at the end of the stare, then is removed.
+      off = setTimeout(() => setCap("off"), PEAKY_MS);
+      gone = setTimeout(() => setCap(null), PEAKY_MS + 450);
     };
     window.addEventListener("egg:peaky", onCap);
-    return () => window.removeEventListener("egg:peaky", onCap);
-  }, [speak, play]);
+    return () => {
+      window.removeEventListener("egg:peaky", onCap);
+      clearTimeout(off);
+      clearTimeout(gone);
+    };
+  }, [speak, setMoodNow]);
 
   // Swing in after a little scroll. Once shown, it stays.
   useEffect(() => {
@@ -301,7 +307,7 @@ export function Packet() {
 
       // A fast flick makes Packet dizzy.
       fastFor = Math.abs(v) > DIZZY_SPEED ? fastFor + dt : 0;
-      if (!reduce && fastFor > DIZZY_AFTER_MS && moodRef.current !== "dizzy") {
+      if (!reduce && fastFor > DIZZY_AFTER_MS && moodRef.current === "normal") {
         fastFor = 0;
         setMoodNow("dizzy", 1700);
         speak({ kind: "note", text: "Whoa. Slow down!", ms: 1500, prio: 1 });
@@ -428,7 +434,15 @@ export function Packet() {
     ? "Hello delivered to Dhruv. Tap to wave again."
     : `Say hello to Dhruv: ${level} of ${LEVELS}`;
   const eyes: PacketEyes =
-    mood === "dizzy" ? "spiral" : mood === "sleep" ? "closed" : mood === "happy" ? "happy" : "auto";
+    mood === "dizzy"
+      ? "spiral"
+      : mood === "sleep"
+        ? "closed"
+        : mood === "happy"
+          ? "happy"
+          : mood === "menace"
+            ? "menace"
+            : "auto";
 
   if (!shown) return null;
 

@@ -277,8 +277,18 @@ button.bubble {
     opacity: 0;
   }
 }
+.capOff {
+  animation: capOff 0.4s ease-in forwards;
+}
+@keyframes capOff {
+  to {
+    transform: translateY(-16px) rotate(-12deg);
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .cap {
+  .cap,
+  .capOff {
     animation: none;
   }
 }
