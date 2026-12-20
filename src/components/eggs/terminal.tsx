@@ -12,7 +12,42 @@ type Line = { cmd?: string; out: ReactNode };
 
 const PASSWORDS: Record<string, EggId> = { layers: "source" };
 const SECTIONS = ["work", "experience", "skills", "about", "contact"];
-const HELP = "help · whoami · stack · ls · cd <section> · secrets · sudo hire dhruv · clear · exit";
+/** What Jarvis suggests when asked "what can you do": every easter egg and how to play it. */
+const TOUR: Record<EggId, string> = {
+  console: "Open dev tools and type dhruv.help() in the console.",
+  source: "View the page source (Ctrl+U). A password waits at the top.",
+  terminal: "You are in it. Press ` any time to come back.",
+  shortcuts: "Press ? for keyboard shortcuts.",
+  horse: "Type horse, or click the horseshoe in the footer.",
+  volley: "Find the ball under About and keep it up 3 times.",
+  jarvis: "Me. You already found me.",
+  peaky: "Type peaky, and mind the cap.",
+};
+const ASK = /what (can|do|else can) you do|what can you|capabilit|abilities|easter ?eggs?|show me|suggest|hidden|what.?s here/;
+
+/** Jarvis small talk: questions about itself, Dhruv and the site. First match answers. */
+const TALK: [RegExp, string | ((found: number) => string)][] = [
+  [/who are you|what are you|your name/, "Just A Rather Very Intelligent System. This one runs Dhruv's portfolio."],
+  [/who (made|built|created|wrote) (you|this)|who is dhruv|about dhruv|tell me about (him|dhruv)/, "Dhruv Vaishnav: a React Native developer who goes down to the native Swift layer. He built me, and this site, by hand."],
+  [/available|hiring|can i hire|open to (work|roles)|looking for/, "Yes. Open to full-time roles from February 2027. Type sudo hire dhruv and I will take you there."],
+  [/contact|email|reach (him|dhruv)|get in touch|phone|whatsapp/, "Type sudo hire dhruv and I will take you to Contact."],
+  [/stack|skills|tech|what does he (use|know|build)|languages/, "React Native, down to Swift. Next.js, Node, Redis, CSS 3D. Type cd work to see it shipped."],
+  [/where (is he|does he live|are you|is dhruv)|location|based/, "Ahmedabad, Gujarat, India. Moving to Pune."],
+  [/hobb|free time|off the keyboard|sport|weekend|fun/, "Horse riding and volleyball. Type horse, or find the ball under About."],
+  [/favou?rite (show|series|movie|film)|watch|peaky|shelby/, "Peaky Blinders. Type peaky, and mind the cap."],
+  [/suit|iron ?man|stark|tony|arc reactor|reactor/, "The suit is in the workshop. Dhruv builds apps instead. Same rule though: go down to the metal."],
+  [/status|report|diagnostic|systems?/, (n) => `Status report: all systems running. Secrets found: ${n} of ${EGG_IDS.length}.`],
+  [/how are you|how.?s it going|you ok/, "All systems running. Packet is fine too."],
+  [/joke|funny|make me laugh/, "I would tell you a UDP joke, but you might not get it."],
+  [/thank|thanks|cheers|nice|cool|awesome|great/, "Always a pleasure."],
+  [/^(hi|hello|hey|yo|good (morning|evening|afternoon))\b/, "Hello. Ask me: what can you do?"],
+  [/^(bye|goodbye|see you|later)\b/, "Goodbye. Close me with Esc. Press ` to call me back."],
+];
+
+/** Lines that read as questions or sentences, not commands. */
+const SENTENCE = /\s|\?$/;
+
+const HELP = "help · whoami · stack · ls · cd <section> · secrets · sudo hire dhruv · clear · exit · jarvis";
 
 /** Text that types out letter by letter (jarvis mode). Shows at once under reduced motion. */
 function Typed({ text, cyan = false }: { text: string; cyan?: boolean }) {
@@ -73,7 +108,7 @@ export function Terminal() {
       if (cmd === "__jarvis_online") {
         setJarvis(true);
         findEgg("jarvis");
-        setLines((l) => [...l, { out: <Typed text="At your service. Type help to see what I can do." cyan /> }]);
+        setLines((l) => [...l, { out: <Typed text="At your service. Ask me: what can you do?" cyan /> }]);
         return;
       }
       history.current = [cmd, ...history.current].slice(0, 20);
@@ -108,6 +143,25 @@ export function Terminal() {
           </>,
         );
       }
+      if (ASK.test(low)) {
+        if (!jarvis) return say("I only run commands. Ask Jarvis: type jarvis.");
+        const have = foundEggs();
+        return say(
+          <>
+            <Typed text={`Here is everything hidden on this site. Found ${have.length} of ${EGG_IDS.length}.`} cyan />
+            {EGG_IDS.map((id) => (
+              <span key={id} className="block">
+                <span className={have.includes(id) ? "text-[#7fd18f]" : "text-[#8b939c]"}>{have.includes(id) ? "✓ " : "· "}</span>
+                <Typed text={TOUR[id]} />
+              </span>
+            ))}
+            <span className="block">
+              <span className="text-[#8b939c]">· </span>
+              <Typed text="And when you are ready: sudo hire dhruv." />
+            </span>
+          </>,
+        );
+      }
       if (low === "sudo hire dhruv") {
         say(<span className="text-[#7fd18f]">Permission granted. Taking you to Contact…</span>);
         setTimeout(() => go("contact"), 900);
@@ -137,6 +191,12 @@ export function Terminal() {
         eggSignal("horse");
         return say("Saddling up. Look at the footer.");
       }
+      // Commands come first; anything else is small talk in jarvis mode.
+      if (jarvis) {
+        const hit = TALK.find(([re]) => re.test(low));
+        if (hit) return say(typeof hit[1] === "function" ? hit[1](foundEggs().length) : hit[1]);
+      }
+      if (jarvis && SENTENCE.test(low)) return say("I did not catch that. Ask me: what can you do?");
       say(`command not found: ${cmd.split(" ")[0]}. Try help`);
     },
     [close, go, jarvis],
