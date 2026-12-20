@@ -12,7 +12,6 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "x-built-by", value: "Dhruv Vaishnav" },
           { key: "x-hiring", value: "open to roles from Feb 2027" },
-          { key: "x-password", value: "bridge (press ` on the site to open the terminal)" },
         ],
       },
     ];

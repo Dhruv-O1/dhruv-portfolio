@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { EGG_IDS, EGGS, eggSignal, findEgg, foundEggs, reducedMotion, type EggId } from "@/lib/eggs";
 
 // A small terminal. Opens with ` (backtick), by typing "sudo" or "jarvis" anywhere, from
-// dhruv.terminal() in the console, or from the footer's secrets mark. The passwords hidden in
-// the page source, the response headers and humans.txt are typed here.
+// dhruv.terminal() in the console, or from the footer's secrets mark. The password hidden in
+// the page source is typed here.
 
 type Line = { cmd?: string; out: ReactNode };
 
-const PASSWORDS: Record<string, EggId> = { layers: "source", bridge: "headers", saddle: "humans" };
+const PASSWORDS: Record<string, EggId> = { layers: "source" };
 const SECTIONS = ["work", "experience", "skills", "about", "contact"];
 const HELP = "help · whoami · stack · ls · cd <section> · secrets · sudo hire dhruv · clear · exit";
 

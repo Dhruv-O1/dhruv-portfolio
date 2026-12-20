@@ -4,8 +4,6 @@
 export const EGGS = {
   console: { name: "The console", hint: "Developers open dev tools. Look in the console." },
   source: { name: "The page source", hint: "View the page source. A password hides at the top." },
-  headers: { name: "The response headers", hint: "Check the Network tab. One header has a password." },
-  humans: { name: "humans.txt", hint: "Some sites have a file for humans, not robots." },
   terminal: { name: "This terminal", hint: "" },
   shortcuts: { name: "Keyboard shortcuts", hint: "Ask the keyboard for help: press ?" },
   horse: { name: "The horse", hint: "Something in the footer likes to gallop." },

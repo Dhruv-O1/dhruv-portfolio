@@ -93,14 +93,13 @@ Packet is a sealed message with a face. It is the one thing a visitor plays with
 Hidden details for people who look closely. They are the one exception to "motion must explain
 something": each starts only when the visitor does something, never on its own. None runs while
 the visitor types in a field. Reduced motion gets still versions. Code: `src/components/eggs/`,
-store: `src/lib/eggs.ts` (found eggs in localStorage, "Secrets n / 10" in the footer).
+store: `src/lib/eggs.ts` (found eggs in localStorage, "Secrets n / 8" in the footer). Not counted, just there:
+`/humans.txt` and the `x-built-by` / `x-hiring` response headers.
 
 | Egg | How it is found |
 | --- | --- |
 | Console hello | Open dev tools: an ASCII note and `dhruv.help()` (also `stack`, `hire`, `secrets`, `terminal`) |
 | View-source note | HTML comment at the top of `<body>`; password `layers` |
-| Response headers | `x-built-by`, `x-hiring`, `x-password: bridge` (next.config.ts) |
-| humans.txt | `/humans.txt` (linked as `rel="author"`); password `saddle`; lists horse riding, volleyball, Iron Man, Peaky Blinders |
 | Terminal | Press `` ` ``, type `sudo` anywhere, or click the footer's secrets mark. `sudo hire dhruv` goes to Contact |
 | Shortcuts | `?` opens the list: `g w/e/s/a/c` jump to a section, `t` to the top |
 | Horse riding | Horseshoe in the footer, or type `horse`: a horse (jointed legs, one rAF timeline) gallops in, stops mid-screen, rears up on its hind legs, then runs off right |
