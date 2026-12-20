@@ -90,7 +90,7 @@ function Hero() {
           </div>
           <div className="relative">
             <LayerStack />
-            <NoteSwift className="top-[16.5rem] -left-20" />
+            <NoteSwift className="top-[17rem] left-0" />
           </div>
         </div>
       </Container>

@@ -52,7 +52,7 @@ export function NoteSwift({ className }: { className?: string }) {
         <path d="M6 56 C 40 54, 90 44, 124 8" />
         <path d="M113 8 L125 7 L124 19" />
       </Pen>
-      <span className={cn(hand, "-mt-1 -ml-6 block -rotate-3")}>the part I love</span>
+      <span className={cn(hand, "-mt-1 block -rotate-3")}>the part I love</span>
     </span>
   );
 }
