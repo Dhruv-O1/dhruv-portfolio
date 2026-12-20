@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { EGG_IDS, EGGS, eggSignal, findEgg, foundEggs, reducedMotion, type EggId } from "@/lib/eggs";
+import { jarvisSay, setVoiceMuted, stopVoice, voiceMuted } from "@/lib/voice";
 
 // A small terminal. Opens with ` (backtick), by typing "sudo" or "jarvis" anywhere, from
 // dhruv.terminal() in the console, or from the footer's secrets mark. The password hidden in
@@ -73,6 +74,7 @@ export function Terminal() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [jarvis, setJarvis] = useState(false);
+  const [muted, setMuted] = useState(false);
   const [lines, setLines] = useState<Line[]>([]);
   const [value, setValue] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -82,6 +84,7 @@ export function Terminal() {
   const hIndex = useRef(-1);
 
   const close = useCallback(() => {
+    stopVoice();
     setOpen(false);
     (back.current as HTMLElement | null)?.focus?.();
   }, []);
@@ -100,14 +103,19 @@ export function Terminal() {
     (raw: string) => {
       const cmd = raw.trim();
       const low = cmd.toLowerCase().replace(/\s+/g, " ");
-      // In jarvis mode, plain replies type out like a voice.
-      const say = (out: ReactNode) =>
+      // In jarvis mode, plain replies type out and are spoken aloud.
+      const say = (out: ReactNode, voice?: string) => {
+        if (jarvis && (voice || typeof out === "string")) jarvisSay(voice ?? (out as string));
         setLines((l) => [...l, { cmd, out: jarvis && typeof out === "string" ? <Typed text={out} /> : out }]);
+      };
       if (!cmd) return;
       // Sent by the reactor when its power-up ends: jarvis mode on, no command shown.
-      if (cmd === "__jarvis_online") {
+      if (cmd.startsWith("__jarvis_online")) {
         setJarvis(true);
+        setMuted(voiceMuted());
         findEgg("jarvis");
+        // The reactor has already said "At your service." unless it was skipped.
+        jarvisSay(cmd.endsWith("_speak") ? "At your service. Ask me what I can do." : "Ask me what I can do.");
         setLines((l) => [...l, { out: <Typed text="At your service. Ask me: what can you do?" cyan /> }]);
         return;
       }
@@ -160,6 +168,7 @@ export function Terminal() {
               <Typed text="And when you are ready: sudo hire dhruv." />
             </span>
           </>,
+          `Here is everything hidden on this site. You found ${have.length} of ${EGG_IDS.length}. And when you are ready: sudo hire dhruv.`,
         );
       }
       if (low === "sudo hire dhruv") {
@@ -247,6 +256,23 @@ export function Terminal() {
           </span>
         ) : null}
         <span className="flex-1 text-xs text-[#8b939c]">{jarvis ? "jarvis mode" : "dhruv@portfolio ~"}</span>
+        {jarvis ? (
+          <button
+            type="button"
+            onClick={() => {
+              setVoiceMuted(!muted);
+              setMuted(!muted);
+            }}
+            aria-pressed={!muted}
+            aria-label={muted ? "Turn Jarvis's voice on" : "Mute Jarvis's voice"}
+            className="grid size-8 place-items-center rounded text-[#8fe3ff] hover:bg-white/10"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 9h3l5-4v14l-5-4H4Z" />
+              {muted ? <path d="M16 9l5 6M21 9l-5 6" /> : <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />}
+            </svg>
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={close}

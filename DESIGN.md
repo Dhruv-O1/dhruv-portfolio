@@ -104,7 +104,7 @@ store: `src/lib/eggs.ts` (found eggs in localStorage, "Secrets n / 8" in the foo
 | Shortcuts | `?` opens the list: `g w/e/s/a/c` jump to a section, `t` to the top |
 | Horse riding | Horseshoe in the footer, or type `horse`: a horse (jointed legs, one rAF timeline) gallops in, stops mid-screen, rears up on its hind legs, then runs off right |
 | Volleyball | Ball under the About list: keep it up 3 times |
-| Iron Man nod | Type `jarvis`: a 2.8 s arc-reactor power-up (HUD rings, 10 coils light in turn, core glows, "At your service." types out), then it shrinks into the terminal, which opens in jarvis mode and types its replies. Ask it "what can you do?" for every egg and how to play it; it also answers small talk (who are you, who made you, is he available, hobbies, a joke, status report). Our own drawing |
+| Iron Man nod | Type `jarvis`: a 2.8 s arc-reactor power-up (HUD rings, 10 coils light in turn, core glows, "At your service." types out), then it shrinks into the terminal, which opens in jarvis mode and types its replies. Ask it "what can you do?" for every egg and how to play it; it also answers small talk (who are you, who made you, is he available, hobbies, a joke, status report). Replies are spoken with the browser's own speech (`src/lib/voice.ts`, a British male voice when the device has one); a speaker button in the terminal mutes it, and the choice is saved. Our own drawing |
 | Peaky Blinders nod | Type `peaky`: for 5 s Packet wears a flat cap and a hard stare (slanted eyes, small smile) and says "By order of the Peaky Blinders.", then the cap lifts off |
 
 Nods only: our own drawings and short phrases, no logos, characters, music or quotes.

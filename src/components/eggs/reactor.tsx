@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { eggSignal, reducedMotion } from "@/lib/eggs";
+import { jarvisSay } from "@/lib/voice";
 import styles from "./reactor.module.css";
 
 // Easter egg: Jarvis. Typing "jarvis" plays a 2.8 s power-up in the middle of the screen: HUD
@@ -19,7 +20,7 @@ export function Reactor() {
 
   useEffect(() => {
     const go = () => {
-      if (reducedMotion()) eggSignal("terminal", "__jarvis_online");
+      if (reducedMotion()) eggSignal("terminal", "__jarvis_online_speak");
       else setRun((r) => r + 1);
     };
     window.addEventListener("egg:jarvis", go);
@@ -33,6 +34,7 @@ export function Reactor() {
     let n = 0;
     let tick: ReturnType<typeof setInterval> | undefined;
     const typeStart = setTimeout(() => {
+      jarvisSay(LINE);
       tick = setInterval(() => {
         n += 1;
         setTyped(n);
