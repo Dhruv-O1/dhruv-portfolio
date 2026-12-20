@@ -40,7 +40,7 @@ export default function Home() {
           ))}
         </div>
         <h3 className="mt-16 mb-2 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">More work</h3>
-        <ul>
+        <ul role="list">
           {moreProjects.map((p) => (
             <ProjectRow key={p.slug} project={p} />
           ))}
@@ -62,7 +62,7 @@ function Hero() {
     <section className="pt-12 pb-12 sm:pt-16 sm:pb-20">
       <Container>
         {/* Separate facts, grouped by space instead of a separator symbol. */}
-        <ul className="mb-8 flex flex-wrap gap-x-8 gap-y-1 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
+        <ul role="list" className="mb-8 flex flex-wrap gap-x-8 gap-y-1 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
           <li>{profile.location}</li>
           <li className="relative">
             {profile.locationNote}
@@ -80,10 +80,10 @@ function Hero() {
               <span className="text-foreground">{profile.name}.</span> {profile.shortBio}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#work" className={cn(buttonVariants({ size: "lg" }), "h-11 px-5")}>
+              <Link href="/#work" className={cn(buttonVariants({ size: "lg" }), "min-h-11 px-5")}>
                 View work <ArrowDown />
               </Link>
-              <Link href="/#contact" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5")}>
+              <Link href="/#contact" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "min-h-11 px-5")}>
                 Contact
               </Link>
             </div>
@@ -101,7 +101,7 @@ function Hero() {
 function ExperienceSection() {
   return (
     <Section id="experience" label="Experience" title="Where I've worked" aside={<NoteFlatCap />}>
-      <ol className="grid gap-12">
+      <ol role="list" className="grid gap-12">
         {experience.map((r) => (
           <li key={r.company} className="grid gap-3 md:grid-cols-[11rem_1fr] md:gap-8">
             <p className="font-mono text-sm text-muted-foreground">{r.period}</p>
@@ -119,7 +119,7 @@ function ExperienceSection() {
                   )}
                 </span>
               </h3>
-              <ul className="mt-4 grid gap-2 text-muted-foreground">
+              <ul role="list" className="mt-4 grid gap-2 text-muted-foreground">
                 {r.highlights.map((h) => (
                   <li key={h} className="flex gap-3">
                     <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-link" />
@@ -184,8 +184,8 @@ function AboutSection() {
           ))}
         </div>
         <aside>
-          <Eyebrow className="mb-4">What I&apos;m best at</Eyebrow>
-          <ul className="grid gap-4 text-sm text-muted-foreground">
+          <Eyebrow as="h3" className="mb-4">What I&apos;m best at</Eyebrow>
+          <ul role="list" className="grid gap-4 text-sm text-muted-foreground">
             {profile.strengths.map((s) => (
               <li key={s} className="border-t border-border pt-3">
                 {s}

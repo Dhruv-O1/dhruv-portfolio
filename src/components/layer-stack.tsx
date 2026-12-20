@@ -91,7 +91,7 @@ export function LayerStack() {
             ))}
 
             {/* Bottom layer first, so the top layer paints last. */}
-            {[...layers].reverse().map((l) => {
+            {layers.toReversed().map((l) => {
               const index = layers.indexOf(l);
               const i = layers.length - 1 - index;
               return (
@@ -129,7 +129,7 @@ export function LayerStack() {
         </div>
       </LayerScene>
 
-      <ol aria-label="What I build, from the screen down to native Swift" className="grid">
+      <ol role="list" aria-label="What I build, from the screen down to native Swift" className="grid">
         {layers.map((l, index) => (
           <li key={l.name} className="border-t border-border last:border-b">
             <Link

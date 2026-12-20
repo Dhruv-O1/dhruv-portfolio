@@ -14,7 +14,8 @@ const LINE = "At your service.";
 const COILS = Array.from({ length: 10 }, (_, i) => i * 36);
 const MS = 2800;
 
-export function Reactor() {
+/** onReady: called once its "egg:jarvis" listener is on (it is loaded on first use, see eggs.tsx). */
+export function Reactor({ onReady }: { onReady?: () => void } = {}) {
   const [run, setRun] = useState(0);
   const [typed, setTyped] = useState(0);
 
@@ -26,6 +27,10 @@ export function Reactor() {
     window.addEventListener("egg:jarvis", go);
     return () => window.removeEventListener("egg:jarvis", go);
   }, []);
+
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
 
   useEffect(() => {
     if (!run) return;

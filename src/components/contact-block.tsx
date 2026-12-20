@@ -50,13 +50,13 @@ export function ContactBlock() {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants({ size: "lg" }), "h-11 bg-[#1f9e4f] px-5 text-white hover:bg-[#1a8a45]")}
+            className={cn(buttonVariants({ size: "lg" }), "min-h-11 bg-[#1f9e4f] px-5 text-white hover:bg-[#1a8a45]")}
           >
             <WhatsAppIcon className="size-5" /> Chat on WhatsApp
           </a>
         ) : null}
         {hasPhone ? (
-          <a href={`tel:+${phoneDigits()}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-5 pointer-fine:hidden")}>
+          <a href={`tel:+${phoneDigits()}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "min-h-11 px-5 pointer-fine:hidden")}>
             <Phone /> Call
           </a>
         ) : null}

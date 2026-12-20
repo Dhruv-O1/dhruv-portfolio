@@ -172,7 +172,7 @@ function ProjectFact({ label, children }: { label: string; children: React.React
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section>
-      <Eyebrow className="mb-4">{label}</Eyebrow>
+      <Eyebrow as="h2" className="mb-4">{label}</Eyebrow>
       {children}
     </section>
   );
@@ -182,8 +182,8 @@ function ProjectFacts({ project, className }: { project: Project; className: str
   return (
     <aside className={className}>
             <div>
-              <Eyebrow className="mb-3">Stack</Eyebrow>
-              <ul className="grid gap-1">
+              <Eyebrow as="h2" className="mb-3">Stack</Eyebrow>
+              <ul role="list" className="grid gap-1">
                 {project.stack.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
@@ -191,8 +191,8 @@ function ProjectFacts({ project, className }: { project: Project; className: str
             </div>
             {project.links?.length ? (
               <div>
-                <Eyebrow className="mb-3">Links</Eyebrow>
-                <ul className="grid gap-2">
+                <Eyebrow as="h2" className="mb-3">Links</Eyebrow>
+                <ul role="list" className="grid gap-2">
                   {project.links.map((l) => (
                     <li key={l.href}>
                       <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-link hover:decoration-link">
@@ -204,7 +204,7 @@ function ProjectFacts({ project, className }: { project: Project; className: str
               </div>
             ) : null}
             <div>
-              <Eyebrow className="mb-3">Code</Eyebrow>
+              <Eyebrow as="h2" className="mb-3">Code</Eyebrow>
               <p className="text-muted-foreground">{project.codeNote}</p>
             </div>
     </aside>

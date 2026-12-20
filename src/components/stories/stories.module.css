@@ -85,8 +85,10 @@
 .chatB .l2 { top: 50%; }
 .chatB .l1 .bubble { background: var(--border); color: var(--foreground); animation: slowRun 4s linear both; }
 .chatB .l2 .bubble { animation-name: fastRun; }
-@keyframes slowRun { 0%, 8% { left: 0; } 92%, 100% { left: calc(100% - 8em); } }
-@keyframes fastRun { 0%, 8% { left: 0; } 34%, 100% { left: calc(100% - 8em); } }
+/* Moves with translate, not left (Modern Web Guidance: motion). The lane is 86% of the stage, and
+   the stage is a size container, so 86cqi - 8em is the old left: calc(100% - 8em). */
+@keyframes slowRun { 0%, 8% { translate: 0; } 92%, 100% { translate: calc(86cqi - 8em); } }
+@keyframes fastRun { 0%, 8% { translate: 0; } 34%, 100% { translate: calc(86cqi - 8em); } }
 .chatB .l1 .flag { animation-name: lateIn; }
 @keyframes lateIn { 0%, 90% { opacity: 0; } 96%, 100% { opacity: 1; } }
 .chatB .l2 .flag { animation-name: in2; }
@@ -100,8 +102,9 @@
 .swiftA .shaft { left: 33%; width: 34%; top: 8%; height: 58%; display: grid; grid-template-rows: repeat(3, 1fr); gap: 5px; }
 .swiftA .shaft b { display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--border); background: var(--background); font: 600 11px var(--font-martian), monospace; }
 .swiftA .shaft b:last-child { background: #f05138; border-color: #f05138; color: #fff; }
-.swiftA .dot { left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--foreground); border: 2px solid var(--background); animation-name: elev; }
-@keyframes elev { 0%, 30% { top: 12%; opacity: 1; } 60% { top: 54%; opacity: 1; } 64%, 100% { top: 54%; opacity: 0; } }
+.swiftA .dot { left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--foreground); border: 2px solid var(--background); top: 12%; animation-name: elev; }
+/* 12% to 54% of a 4:3 stage is 42% of its height, which is 31.5% of its width (cqi). */
+@keyframes elev { 0%, 30% { translate: 0 0; opacity: 1; } 60% { translate: 0 31.5cqi; opacity: 1; } 64%, 100% { translate: 0 31.5cqi; opacity: 0; } }
 .swiftA .pip { right: 7.5%; top: 12%; width: 9%; aspect-ratio: 3 / 4; border-radius: 4px; background: var(--foreground); animation-name: pip; }
 @keyframes pip { 0%, 70% { opacity: 0; transform: translate(-40%, 80%); } 80%, 100% { opacity: 1; transform: none; } }
 
@@ -119,8 +122,9 @@
 
 /* ---------- Shree Umiya A: shows up in search, inquiries arrive ---------- */
 .umiyaA .res { left: 8%; width: 56%; height: 11%; border-radius: 4px; background: var(--border); }
-.umiyaA .me { left: 8%; width: 56%; height: 11%; padding: 0 8px; border-radius: 4px; background: var(--highlight); color: var(--highlight-foreground); font-weight: 700; display: flex; align-items: center; animation-name: rise; }
-@keyframes rise { 0%, 32% { top: 86%; opacity: 0; } 40% { opacity: 1; } 60%, 100% { top: 22%; opacity: 1; } }
+.umiyaA .me { left: 8%; width: 56%; height: 11%; padding: 0 8px; border-radius: 4px; background: var(--highlight); color: var(--highlight-foreground); font-weight: 700; display: flex; align-items: center; top: 22%; animation-name: rise; }
+/* 86% to 22% of a 4:3 stage is 64% of its height, which is 48% of its width (cqi). */
+@keyframes rise { 0%, 32% { translate: 0 48cqi; opacity: 0; } 40% { opacity: 1; } 60%, 100% { translate: 0 0; opacity: 1; } }
 .umiyaA .search { left: 8%; top: 6%; width: 56%; height: 11%; border-radius: 99px; border: 1px solid var(--border); background: var(--background); padding: 0 10px; display: flex; align-items: center; color: var(--muted-foreground); }
 .umiyaA .mail { right: 6%; top: 10%; width: 26%; display: flex; flex-wrap: wrap; gap: 4px; }
 .umiyaA .mail i { width: 18px; height: 13px; border: 2px solid var(--foreground); border-radius: 2px; background: var(--background); animation: in3 4s both; }

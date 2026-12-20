@@ -251,6 +251,8 @@ export function Packet() {
     let lookTimer: ReturnType<typeof setTimeout> | undefined;
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
     let frame = 0;
+    /** Layout reads (wins, position) run at most once per frame, not on every scroll event. */
+    let layoutFrame = 0;
 
     const look = (x: number, y: number) => {
       art.style.setProperty("--lx", x.toFixed(2));
@@ -318,8 +320,13 @@ export function Packet() {
       if (bottom && !atBottom) speak({ kind: "note", text: "Ride back to the top?", action: "top", ms: 6000, prio: 1 });
       atBottom = bottom;
 
-      checkWins();
-      place();
+      if (!layoutFrame) {
+        layoutFrame = requestAnimationFrame(() => {
+          layoutFrame = 0;
+          checkWins();
+          place();
+        });
+      }
     };
 
     const onKey = () => wake();
@@ -339,6 +346,7 @@ export function Packet() {
       clearTimeout(lookTimer);
       clearTimeout(idleTimer);
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(layoutFrame);
     };
   }, [shown, place, play, setMoodNow, speak, checkWins]);
 

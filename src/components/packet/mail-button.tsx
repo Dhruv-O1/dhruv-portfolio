@@ -26,7 +26,7 @@ export function PacketMailButton({ email }: { email: string }) {
     <a
       href={href}
       onClick={send}
-      className="group inline-flex h-11 pointer-fine:hidden items-center gap-2 rounded-lg border border-border bg-background pr-5 pl-2 font-medium transition-colors hover:border-foreground"
+      className="group inline-flex min-h-11 pointer-fine:hidden items-center gap-2 rounded-lg border border-border bg-background pr-5 pl-2 font-medium transition-colors hover:border-foreground"
     >
       <span className={`block w-9 ${sent ? styles.mailFly : ""}`}>
         <PacketArt level={sent ? 6 : 3} id="packet-mail" />

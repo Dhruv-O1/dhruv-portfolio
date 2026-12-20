@@ -189,6 +189,10 @@
     accent-color: var(--foreground);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    /* Keep focused elements and #section jumps clear of the sticky header (3.5rem) and the
+       WhatsApp button. WCAG 2.4.11. Modern Web Guidance: form-factor-adaptation. */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 5.5rem;
   }
   ::selection {
     background: var(--highlight);
@@ -219,5 +223,13 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Browsers without the Popover API show [popover] elements as normal content. Keep the phone
+   menu closed there until its button opens it (site-nav.tsx). */
+@supports not selector(:popover-open) {
+  #site-menu:not([data-open]) {
+    display: none;
   }
 }

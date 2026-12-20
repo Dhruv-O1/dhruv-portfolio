@@ -14,8 +14,9 @@ import "./globals.css";
 const mona = Mona_Sans({ variable: "--font-mona", subsets: ["latin"] });
 const hubot = Hubot_Sans({ variable: "--font-hubot", subsets: ["latin"], axes: ["wdth"] });
 const martian = Martian_Mono({ variable: "--font-martian", subsets: ["latin"], axes: ["wdth"] });
-// Caveat: only for the hand-drawn margin notes.
-const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: "500" });
+// Caveat: only for the hand-drawn margin notes, which show on wide screens only. Not preloaded,
+// so phones do not download it. Modern Web Guidance: performance (don't preload all fonts).
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: "500", preload: false });
 
 // The site is light only for now: tell the browser, so its own UI (scrollbars, controls) and
 // "auto dark" features match the page. Modern Web Guidance: dark-mode, browser-ui-theming.

@@ -29,7 +29,7 @@ export function ProjectTile({ project }: { project: Project }) {
           {project.where === tile.title ? `${project.kind} project` : project.where}
         </p>
         <p className="font-medium">{tile.outcome}</p>
-        <ul className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Main tools">
+        <ul role="list" className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Main tools">
           {tile.chips.map((c) => (
             <li key={c} className="rounded-sm border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground">
               {c}

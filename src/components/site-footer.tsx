@@ -16,7 +16,7 @@ export function SiteFooter() {
           <SecretsMark />
           <NoteReactor />
         </div>
-        <ul className="flex flex-wrap gap-5">
+        <ul role="list" className="flex flex-wrap gap-5">
           <li>
             <a className="hover:text-foreground" href={`mailto:${contact.email}`}>
               Email

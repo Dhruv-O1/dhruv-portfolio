@@ -70,7 +70,14 @@ function Typed({ text, cyan = false }: { text: string; cyan?: boolean }) {
   );
 }
 
-export function Terminal() {
+/** Opens the native dialog without the top layer (non-modal: the page stays usable). */
+const showDialog = (el: HTMLDialogElement | null) => {
+  if (el && !el.open) el.show();
+};
+
+/** onReady: called once its "egg:terminal" listener is on, so the lazy loader can replay the
+ *  signal that loaded it (see eggs.tsx). */
+export function Terminal({ onReady }: { onReady?: () => void } = {}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [jarvis, setJarvis] = useState(false);
@@ -226,6 +233,11 @@ export function Terminal() {
     return () => window.removeEventListener("egg:terminal", onOpen);
   }, [open, run]);
 
+  // After the listener above is on (effects run in order).
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
+
   // Focus the prompt each time the terminal opens.
   useEffect(() => {
     if (open) input.current?.focus();
@@ -238,10 +250,13 @@ export function Terminal() {
   if (!open) return null;
 
   return (
-    <div
-      role="dialog"
+    // A native non-modal <dialog> (Modern Web Guidance: dialog, rule 2). Non-modal dialogs do not
+    // close on Esc by themselves, so Esc is handled here. Always dark: color-scheme: dark gives it
+    // a dark scrollbar and caret (component-specific-light-dark-theme).
+    <dialog
+      ref={showDialog}
       aria-label="Terminal"
-      className="fixed bottom-3 left-3 z-50 flex max-h-[min(26rem,60vh)] w-[min(30rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121418] font-mono text-[0.8125rem] leading-relaxed text-[#d8dde3] shadow-[0_2px_4px_rgb(0_0_0/0.2),0_24px_60px_-16px_rgb(0_0_0/0.55)]"
+      className="fixed top-auto right-auto bottom-3 left-3 z-50 m-0 max-h-[min(26rem,60vh)] p-0 [color-scheme:dark] open:flex w-[min(30rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121418] font-mono text-[0.8125rem] leading-relaxed text-[#d8dde3] shadow-[0_2px_4px_rgb(0_0_0/0.2),0_24px_60px_-16px_rgb(0_0_0/0.55)]"
       onKeyDown={(e) => {
         if (e.key === "Escape") close();
       }}
@@ -295,8 +310,9 @@ export function Terminal() {
           </div>
         ))}
       </div>
+      {/* The input has no outline of its own: the whole prompt row shows the focus ring. */}
       <form
-        className="flex items-center gap-2 border-t border-white/10 px-3 py-2"
+        className="flex items-center gap-2 border-t border-white/10 px-3 py-2 -outline-offset-2 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-[#fde118]/70"
         onSubmit={(e) => {
           e.preventDefault();
           run(value);
@@ -324,6 +340,6 @@ export function Terminal() {
           className="flex-1 bg-transparent text-base text-[#d8dde3] outline-none sm:text-[0.8125rem]"
         />
       </form>
-    </div>
+    </dialog>
   );
 }

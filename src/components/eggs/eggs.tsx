@@ -1,15 +1,47 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { eggSignal, findEgg } from "@/lib/eggs";
-import { Terminal } from "./terminal";
-import { Shortcuts } from "./shortcuts";
-import { Reactor } from "./reactor";
 
 // Mounted once in the layout. Listens for typed words and shortcuts anywhere on the page
 // (never while the visitor types in a field), says hello in the console, and holds the
 // terminal and the shortcuts panel.
+
+// Few visitors open these, so their code loads on first use, not with the page
+// (Modern Web Guidance: performance, code-splitting; Next.js "load on interaction").
+const Terminal = dynamic(() => import("./terminal").then((m) => m.Terminal));
+const Reactor = dynamic(() => import("./reactor").then((m) => m.Reactor));
+const Shortcuts = dynamic(() => import("./shortcuts").then((m) => m.Shortcuts));
+
+/**
+ * Loads an egg the first time its signal fires. The signals that arrive before the egg is
+ * listening are kept, then sent again when it calls ready().
+ */
+function useEggOnSignal(name: "terminal" | "jarvis") {
+  const [wanted, setWanted] = useState(false);
+  const queue = useRef<(string | undefined)[]>([]);
+  const isReady = useRef(false);
+
+  useEffect(() => {
+    const onSignal = (e: Event) => {
+      if (isReady.current) return;
+      queue.current.push((e as CustomEvent<string | undefined>).detail);
+      setWanted(true);
+    };
+    window.addEventListener(`egg:${name}`, onSignal);
+    return () => window.removeEventListener(`egg:${name}`, onSignal);
+  }, [name]);
+
+  const ready = useCallback(() => {
+    if (isReady.current) return;
+    isReady.current = true;
+    for (const detail of queue.current.splice(0)) eggSignal(name, detail);
+  }, [name]);
+
+  return [wanted, ready] as const;
+}
 
 const WORDS: Record<string, () => void> = {
   sudo: () => eggSignal("terminal", "sudo "),
@@ -25,6 +57,9 @@ const typingIn = (t: EventTarget | null) =>
 export function Eggs() {
   const router = useRouter();
   const [help, setHelp] = useState(false);
+  const closeHelp = useCallback(() => setHelp(false), []);
+  const [terminalWanted, terminalReady] = useEggOnSignal("terminal");
+  const [reactorWanted, reactorReady] = useEggOnSignal("jarvis");
 
   // Console hello, once per page load.
   useEffect(() => {
@@ -96,9 +131,9 @@ export function Eggs() {
 
   return (
     <>
-      <Terminal />
-      <Reactor />
-      {help ? <Shortcuts onClose={() => setHelp(false)} /> : null}
+      {terminalWanted ? <Terminal onReady={terminalReady} /> : null}
+      {reactorWanted ? <Reactor onReady={reactorReady} /> : null}
+      {help ? <Shortcuts onClose={closeHelp} /> : null}
     </>
   );
 }
