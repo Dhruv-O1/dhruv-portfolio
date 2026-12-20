@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { findEgg, reducedMotion } from "@/lib/eggs";
+import { NoteKeepItUp } from "@/components/hand-notes";
 import styles from "./eggs.module.css";
 
 const SIZE = 26;
@@ -86,6 +87,7 @@ export function Volleyball() {
   return (
     <div className="mt-8">
       <div ref={court} className="relative h-28 border-b border-border">
+        {played ? null : <NoteKeepItUp className="-top-2 right-10" />}
         <button
           ref={ball}
           type="button"

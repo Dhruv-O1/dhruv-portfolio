@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hubot_Sans, Martian_Mono, Mona_Sans } from "next/font/google";
+import { Caveat, Hubot_Sans, Martian_Mono, Mona_Sans } from "next/font/google";
 import { IconoirProvider } from "iconoir-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -14,6 +14,8 @@ import "./globals.css";
 const mona = Mona_Sans({ variable: "--font-mona", subsets: ["latin"] });
 const hubot = Hubot_Sans({ variable: "--font-hubot", subsets: ["latin"], axes: ["wdth"] });
 const martian = Martian_Mono({ variable: "--font-martian", subsets: ["latin"], axes: ["wdth"] });
+// Caveat: only for the hand-drawn margin notes.
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: "500" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -58,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${mona.variable} ${hubot.variable} ${martian.variable} h-full antialiased`}
+      className={`${mona.variable} ${hubot.variable} ${martian.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {/* For people who read page sources. React cannot write an HTML comment, so it goes in as HTML. */}

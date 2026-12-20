@@ -1,6 +1,7 @@
 import { Container } from "@/components/container";
 import { SecretsMark } from "@/components/eggs/footer-eggs";
 import { Horse } from "@/components/eggs/horse";
+import { NoteReactor } from "@/components/hand-notes";
 import { contact, links, profile } from "@/content/profile";
 
 export function SiteFooter() {
@@ -13,6 +14,7 @@ export function SiteFooter() {
           </p>
           <Horse />
           <SecretsMark />
+          <NoteReactor />
         </div>
         <ul className="flex flex-wrap gap-5">
           <li>

@@ -108,3 +108,25 @@ store: `src/lib/eggs.ts` (found eggs in localStorage, "Secrets n / 8" in the foo
 | Peaky Blinders nod | Type `peaky`: for 5 s Packet wears a flat cap and a hard stare (slanted eyes, small smile) and says "By order of the Peaky Blinders.", then the cap lifts off |
 
 Nods only: our own drawings and short phrases, no logos, characters, music or quotes.
+
+## Background: paper grain + hand-drawn notes
+
+- **Paper grain:** `body::before` in `globals.css`. A fixed SVG noise layer behind everything (opacity .34 light, inverted .8 dark). It takes away the flat white without a colour or a pattern.
+- **Hand-drawn notes:** `src/components/hand-notes.tsx`. One pen style: Caveat (`font-hand`), 1.4px round strokes, `text-foreground/55`, yellow highlighter only under the hero phrase. Static, `aria-hidden`, no pointer events. Wide screens only, except the hero underline.
+- Section left columns take an `aside` prop on `Section` for notes under the label.
+
+| Where | Note |
+| --- | --- |
+| Hero headline | Highlighter under "native Swift layer." |
+| Hero stack | "the part I love" arrow to the Swift slab |
+| Hero facts | Map pin + "new city, soon!" under "Moving to Pune" |
+| Work label | "start here" arrow |
+| Encrypted chat tile | Padlock + "E2E, ask me how" |
+| Native Swift tile | Phone with PiP + "this one floats" |
+| Experience | Flat cap in the label column (Peaky hint); "* mostly calm" on the RN upgrade line |
+| Skills | Bridge from React Native to Swift + "I live here" |
+| About | Horseshoe in the label column (horse hint); "keep it up!" over the ball until the first hit |
+| Contact | "kem cho!" + letter + "say hi, I read every one" |
+| Footer | Reactor sketch + "type my assistant's name" (Jarvis hint) |
+
+Rule: 6–14 notes in total, never two in the same view fighting for the eye. New notes use the same pen; no new fonts or colours.
