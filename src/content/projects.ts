@@ -141,6 +141,36 @@ export const projects: Project[] = [
     tile: { title: "OQ/PQ validation automation", outcome: "Replaced a manual, outsourced process", chips: ["Playwright", "TypeScript"], screen: "test-run" },
   },
   {
+    slug: "wristping",
+    title: "WristPing: phone-free location tracking on Wear OS",
+    summary:
+      "A Kotlin test app that records a walk on the watch alone, with the screen off, uploads it when Wi-Fi returns and shows the route on a web map.",
+    where: "Personal project",
+    when: "Dec 2026",
+    kind: "Personal",
+    status: "Test app",
+    stack: ["Kotlin", "Jetpack Compose for Wear OS", "Room", "WorkManager", "Convex", "React", "Leaflet"],
+    problem:
+      "On a real Galaxy Watch 4 Classic, the watch's software rejected its own GPS positions: all 849 found in one balcony test were dropped before any app could see them.",
+    actions: [
+      "Set the scope, made the decisions and **tested on a real watch**. Built with **Claude Code**, which wrote most of the code under my direction.",
+      "Keeps recording with the **screen off** through a location **foreground service**.",
+      "Reads positions **straight from the GPS chip's raw messages** (NMEA), which skip the check that rejected them. Android's own location is the backup.",
+      "Saves every point **on the watch first**, then uploads in batches. The server **ignores duplicates**, so a retry is safe.",
+      "Wrote a **findings report** that also lists what is not tested yet.",
+    ],
+    result: "On a 5-minute outdoor walk, all 34 points were saved on the watch and reached the server once it was back online.",
+    metrics: [
+      { value: "34 of 34", label: "points uploaded after an offline walk" },
+      { value: "~10 s", label: "between points" },
+    ],
+    links: [
+      { label: "Code on GitHub", href: "https://github.com/Dhruv-O1/WristPing" },
+      { label: "Findings report", href: "https://github.com/Dhruv-O1/WristPing/blob/main/docs/findings.md" },
+    ],
+    codeNote: "Public on GitHub.",
+  },
+  {
     slug: "chat-screen-refactor",
     title: "Splitting up an 11,000-line chat screen",
     summary:
