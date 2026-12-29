@@ -45,3 +45,5 @@ next-env.d.ts
 
 # private notes, kept local only
 ABOUT-ME.md
+AGENTS.md
+DESIGN.md
